@@ -114,6 +114,7 @@
     }
 
     button:active { transform: scale(0.96); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-green { background: var(--accent); color: #05140c; }
     .btn-red { background: var(--danger); color: #fff; }
@@ -139,18 +140,31 @@
       transition: top 0.14s ease-out, left 0.14s ease-out;
     }
 
-    #hacker-screen {
-      background: #040705;
-      color: #00ff66;
-      font-family: monospace;
-      font-size: 0.8rem;
-      height: 130px;
-      overflow-y: auto;
-      padding: 0.7rem;
+    /* Formulaire Webhook Discord */
+    .discord-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+
+    .discord-form input,
+    .discord-form textarea {
+      width: 100%;
+      background: #0d1118;
+      border: 1px solid #2e3a4e;
       border-radius: 8px;
-      border: 1px solid #163824;
-      margin: 0.6rem 0;
-      white-space: pre-wrap;
+      padding: 0.6rem 0.75rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .discord-form input:focus,
+    .discord-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .output {
@@ -214,11 +228,15 @@
 
     <section class="card">
       <div>
-        <h2>💻 Simulateur de Hacker Hollywood</h2>
-        <p>Clique dans la boîte noire et tape n'importe quoi sur ton clavier (ou clique sur le bouton).</p>
-        <div id="hacker-screen" tabindex="0">// Clique ici et martèle ton clavier...</div>
+        <h2>📨 Boîte aux Lettres Discord</h2>
+        <p>Envoie un message directement sur mon serveur Discord depuis cette page.</p>
+        <form class="discord-form" id="discord-form">
+          <input type="text" id="discord-author" maxlength="32" placeholder="Ton pseudo (optionnel)" />
+          <textarea id="discord-msg" rows="2" maxlength="500" placeholder="Écris ton message ici..." required></textarea>
+          <button type="submit" class="btn-green" id="discord-btn">Envoyer sur Discord</button>
+        </form>
       </div>
-      <button class="btn-green" id="hack-btn">Injecter le mainframe</button>
+      <div class="output" id="discord-status">En attente d'un message...</div>
     </section>
 
     <section class="card">
@@ -321,27 +339,49 @@
       runBtn.textContent = "Respect. T'as gagné 🏆";
     });
 
-    // 3. Simulateur Hacker
-    const hackerScreen = document.getElementById('hacker-screen');
-    const hackBtn = document.getElementById('hack-btn');
-    const codeSnippets = [
-      "Initializing quantum socket on 127.0.0.1:1337...\n",
-      "Bypassing firewall with a rubber duck...\n",
-      "SELECT * FROM secrets WHERE password != '123456';\n",
-      "Decrypting mainframe [██████████] 100%\n",
-      "[SUCCESS] Accès root obtenu sur le grille-pain connecté.\n\n"
-    ];
-    let snippetIdx = 0;
+    // 3. Envoi via Webhook Discord
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1577441338419454003/k7slF1EaLYXkuW-EPG5hVmgzLb8ZnXxK3r1YGj-06_fCuYIarSuArQP-F7rUQTBAyN7W";
+    const discordForm = document.getElementById('discord-form');
+    const discordBtn = document.getElementById('discord-btn');
+    const discordStatus = document.getElementById('discord-status');
 
-    function typeHack() {
-      if (hackerScreen.textContent.startsWith('//')) hackerScreen.textContent = '';
-      hackerScreen.textContent += codeSnippets[snippetIdx % codeSnippets.length];
-      snippetIdx++;
-      hackerScreen.scrollTop = hackerScreen.scrollHeight;
-    }
+    discordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const author = document.getElementById('discord-author').value.trim() || "Anonyme (/fun)";
+      const message = document.getElementById('discord-msg').value.trim();
 
-    hackerScreen.addEventListener('keydown', (e) => { e.preventDefault(); typeHack(); });
-    hackBtn.addEventListener('click', typeHack);
+      if (!message) return;
+      if (WEBHOOK_URL === "TON_URL_WEBHOOK_DISCORD_ICI") {
+        discordStatus.textContent = "⚠️ Configure d'abord l'URL du webhook dans le code HTML.";
+        return;
+      }
+
+      discordBtn.disabled = true;
+      discordStatus.textContent = "Envoi en cours...";
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: author,
+            content: message,
+            allowed_mentions: { parse: [] } // Bloque @everyone / @here et les pings
+          })
+        });
+
+        if (res.ok) {
+          discordStatus.textContent = "✅ Message envoyé sur Discord !";
+          document.getElementById('discord-msg').value = "";
+        } else {
+          discordStatus.textContent = `❌ Erreur Discord (HTTP ${res.status}).`;
+        }
+      } catch (err) {
+        discordStatus.textContent = "❌ Échec de l'envoi (vérifie l'URL du webhook).";
+      } finally {
+        setTimeout(() => { discordBtn.disabled = false; }, 3000);
+      }
+    });
 
     // 4. Générateur d'excuses
     const excuses = [
