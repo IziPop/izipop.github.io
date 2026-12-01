@@ -10,6 +10,7 @@
       --card: #151a24;
       --accent: #00ff88;
       --danger: #ff2e55;
+      --warn: #ffb703;
       --text: #e6edf3;
     }
 
@@ -35,6 +36,10 @@
       animation: drunk 3s infinite ease-in-out;
     }
 
+    body.mode-invert {
+      filter: invert(1) hue-rotate(180deg);
+    }
+
     @keyframes drunk {
       0%, 100% { transform: rotate(0deg) skewX(0deg); }
       25% { transform: rotate(1.5deg) skewX(2deg) scale(1.01); }
@@ -53,7 +58,7 @@
 
     header {
       text-align: center;
-      padding: 2.5rem 1rem 1rem;
+      padding: 2.2rem 1rem 0.8rem;
     }
 
     header h1 {
@@ -65,15 +70,31 @@
 
     header p {
       opacity: 0.75;
-      margin-top: 0.5rem;
+      margin: 0.45rem 0 0.8rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge {
+      background: #151a24;
+      border: 1px solid #263042;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
     }
 
     .grid {
-      max-width: 1050px;
-      margin: 1.5rem auto 4rem;
+      max-width: 1180px;
+      margin: 1.2rem auto 4rem;
       padding: 0 1rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.25rem;
     }
 
@@ -81,24 +102,22 @@
       background: var(--card);
       border: 1px solid #263042;
       border-radius: 14px;
-      padding: 1.4rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.6s cubic-bezier(.55,.06,.68,.19), box-shadow 0.2s;
+      transition: transform 0.6s cubic-bezier(.55,.06,.68,.19), border-color 0.2s;
     }
 
-    .card:hover {
-      border-color: var(--accent);
-    }
+    .card:hover { border-color: var(--accent); }
 
     .card h2 {
-      margin: 0 0 0.5rem;
-      font-size: 1.15rem;
+      margin: 0 0 0.45rem;
+      font-size: 1.12rem;
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       opacity: 0.85;
       line-height: 1.45;
     }
@@ -107,9 +126,9 @@
       cursor: pointer;
       border: none;
       border-radius: 8px;
-      padding: 0.7rem 1.1rem;
+      padding: 0.65rem 1rem;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       transition: transform 0.1s, opacity 0.2s;
     }
 
@@ -118,11 +137,13 @@
 
     .btn-green { background: var(--accent); color: #05140c; }
     .btn-red { background: var(--danger); color: #fff; }
+    .btn-warn { background: var(--warn); color: #111; }
     .btn-ghost { background: #232b3b; color: var(--text); margin: 0.25rem 0.25rem 0 0; }
 
+    /* Bouton fuyard */
     #runaway-zone {
       position: relative;
-      height: 110px;
+      height: 115px;
       background: #0d1118;
       border-radius: 10px;
       border: 1px dashed #2e3a4e;
@@ -132,12 +153,12 @@
 
     #runaway-btn {
       position: absolute;
-      top: 34px;
+      top: 36px;
       left: 25%;
-      background: #ffb703;
+      background: var(--warn);
       color: #111;
       white-space: nowrap;
-      transition: top 0.14s ease-out, left 0.14s ease-out;
+      transition: top 0.13s ease-out, left 0.13s ease-out;
     }
 
     /* Formulaire Webhook Discord */
@@ -180,13 +201,8 @@
       color: #b8c4d4;
     }
 
-    .file-label:hover {
-      border-color: var(--accent);
-    }
-
-    #discord-file {
-      display: none;
-    }
+    .file-label:hover { border-color: var(--accent); }
+    #discord-file { display: none; }
 
     #img-preview {
       display: none;
@@ -197,16 +213,50 @@
       border: 1px solid #2e3a4e;
     }
 
+    /* Terminal Hacker */
+    #hacker-screen {
+      background: #040705;
+      color: #00ff66;
+      font-family: monospace;
+      font-size: 0.78rem;
+      height: 115px;
+      overflow-y: auto;
+      padding: 0.65rem;
+      border-radius: 8px;
+      border: 1px solid #163824;
+      margin: 0.5rem 0;
+      white-space: pre-wrap;
+    }
+
+    /* Barre RAM */
+    .bar-wrap {
+      width: 100%;
+      height: 16px;
+      background: #0d1118;
+      border-radius: 999px;
+      border: 1px solid #2e3a4e;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    #ram-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00ff88, #00d4ff, #ff2e55);
+      transition: width 0.25s ease;
+    }
+
     .output {
       background: #0d1118;
       border-left: 3px solid var(--accent);
-      padding: 0.65rem 0.8rem;
+      padding: 0.6rem 0.75rem;
       border-radius: 6px;
-      font-size: 0.88rem;
-      margin-top: 0.75rem;
-      min-height: 44px;
+      font-size: 0.86rem;
+      margin-top: 0.7rem;
+      min-height: 42px;
     }
 
+    /* Faux BSOD */
     #bsod {
       display: none;
       position: fixed;
@@ -221,6 +271,33 @@
     #bsod .sad { font-size: 5rem; margin: 0 0 1rem; }
     #bsod h2 { font-weight: 400; font-size: 1.6rem; max-width: 700px; }
 
+    /* Mode Panique (Faux tableur) */
+    #boss-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      color: #1f2328;
+      z-index: 9998;
+      font-family: Calibri, Arial, sans-serif;
+      padding: 1rem;
+    }
+
+    #boss-overlay table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    #boss-overlay th, #boss-overlay td {
+      border: 1px solid #d0d7de;
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+    }
+
+    #boss-overlay th { background: #217346; color: #fff; }
+
     .fallen {
       transform: translateY(75vh) rotate(16deg) !important;
     }
@@ -231,10 +308,16 @@
   <header>
     <h1>~/martinlacroix.be/fun</h1>
     <p>Laboratoire expérimental d'utilité strictement nulle.</p>
+    <div class="top-bar">
+      <span class="badge">Clics inutiles : <strong id="click-counter">0</strong></span>
+      <button class="btn-ghost" id="boss-btn" style="padding:0.35rem 0.8rem; font-size:0.82rem;">💼 Mode Travail (Échap)</button>
+      <button class="btn-ghost" id="reset-btn" style="padding:0.35rem 0.8rem; font-size:0.82rem;">🔄 Réinitialiser la page</button>
+    </div>
   </header>
 
   <main class="grid">
 
+    <!-- 1. Gros bouton rouge -->
     <section class="card">
       <div>
         <h2>☢️ Le Gros Bouton Rouge</h2>
@@ -246,16 +329,7 @@
       </div>
     </section>
 
-    <section class="card">
-      <div>
-        <h2>🍪 Consentement RGPD Quantique</h2>
-        <p>Clique sur le bouton pour refuser les cookies publicitaires télépathiques.</p>
-      </div>
-      <div id="runaway-zone">
-        <button id="runaway-btn">Tout refuser</button>
-      </div>
-    </section>
-
+    <!-- 2. Webhook Discord -->
     <section class="card">
       <div>
         <h2>📨 Boîte aux Lettres Discord</h2>
@@ -275,6 +349,39 @@
       <div class="output" id="discord-status">En attente d'un message...</div>
     </section>
 
+    <!-- 3. Bouton Fuyard -->
+    <section class="card">
+      <div>
+        <h2>🍪 Consentement RGPD Quantique</h2>
+        <p>Clique sur le bouton pour refuser les cookies publicitaires télépathiques.</p>
+      </div>
+      <div id="runaway-zone">
+        <button id="runaway-btn">Tout refuser</button>
+      </div>
+    </section>
+
+    <!-- 4. Téléchargeur de RAM -->
+    <section class="card">
+      <div>
+        <h2>🧠 Téléchargeur de RAM DDR6</h2>
+        <p>Ton PC rame ? Télécharge gratuitement 64 Go de RAM soudée par Wi-Fi.</p>
+        <div class="bar-wrap"><div id="ram-bar"></div></div>
+        <div class="output" id="ram-status">0 Go / 64 Go installés.</div>
+      </div>
+      <button class="btn-green" id="ram-btn">Télécharger 64 Go de RAM</button>
+    </section>
+
+    <!-- 5. Simulateur Hacker -->
+    <section class="card">
+      <div>
+        <h2>💻 Terminal Hacker Hollywood</h2>
+        <p>Clique dans le terminal et martèle ton clavier pour pirater la matrice.</p>
+        <div id="hacker-screen" tabindex="0">// Clique ici et tape n'importe quoi...</div>
+      </div>
+      <button class="btn-green" id="hack-btn">Injecter le mainframe</button>
+    </section>
+
+    <!-- 6. Générateur d'excuses IT -->
     <section class="card">
       <div>
         <h2>🎲 Générateur d'Excuses Techniques</h2>
@@ -284,15 +391,27 @@
       <button class="btn-green" id="excuse-btn">Nouvelle excuse</button>
     </section>
 
+    <!-- 7. Analyse Biométrique -->
     <section class="card">
       <div>
-        <h2>👁️ Analyse Biométrique Distant</h2>
+        <h2>👁️ Analyse Biométrique Distante</h2>
         <p>Notre IA analyse ta posture et ton taux de caféine via les ondes Wi-Fi.</p>
         <div class="output" id="scan-out">En attente de scan...</div>
       </div>
       <button class="btn-green" id="scan-btn">Lancer le scan</button>
     </section>
 
+    <!-- 8. Détecteur de mensonges -->
+    <section class="card">
+      <div>
+        <h2>🕵️ Polygraphe Quantique</h2>
+        <p>Pose-toi une question à voix haute et pose ton doigt sur le capteur.</p>
+        <div class="output" id="lie-out">Capteur prêt.</div>
+      </div>
+      <button class="btn-warn" id="lie-btn">Analyser la vérité</button>
+    </section>
+
+    <!-- 9. Sabotage de l'Interface -->
     <section class="card">
       <div>
         <h2>🌀 Sabotage de l'Interface</h2>
@@ -301,12 +420,14 @@
       <div>
         <button class="btn-ghost" onclick="document.body.classList.toggle('mode-1998')">Mode Web 1998</button>
         <button class="btn-ghost" onclick="document.body.classList.toggle('mode-drunk')">Mode 3h du mat'</button>
+        <button class="btn-ghost" onclick="document.body.classList.toggle('mode-invert')">Négatif</button>
         <button class="btn-ghost" id="gravity-btn">Gravité OFF</button>
       </div>
     </section>
 
   </main>
 
+  <!-- Faux Écran Bleu -->
   <div id="bsod">
     <div class="sad">:(</div>
     <h2>Votre ordinateur a rencontré un excès de curiosité et doit redémarrer. Nous collectons simplement des mèmes avant de relancer le système.</h2>
@@ -314,7 +435,50 @@
     <p style="margin-top:2rem; font-size:0.9rem; opacity:0.85;">Code d'arrêt : PEBKAC_CURIOSITY_OVERFLOW</p>
   </div>
 
+  <!-- Faux Tableur (Boss Key) -->
+  <div id="boss-overlay">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>📊 Rapport_Trimestriel_Infrastructure_Q4.xlsx — Enregistré</strong>
+      <button onclick="toggleBossMode()" style="background:#217346; color:#fff; padding:0.4rem 0.8rem;">Fermer l'aperçu (Échap)</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Code Projet</th><th>Responsable</th><th>Budget Alloué</th><th>Taux d'Avancement</th><th>Statut</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>INFRA-2026-A</td><td>M. Lacroix</td><td>14 500,00 €</td><td>92 %</td><td>Conforme</td></tr>
+        <tr><td>SEC-AUDIT-04</td><td>Équipe SOC</td><td>8 200,00 €</td><td>78 %</td><td>En cours</td></tr>
+        <tr><td>MIGRATION-DNS</td><td>Admin Réseau</td><td>3 150,00 €</td><td>100 %</td><td>Validé</td></tr>
+        <tr><td>OPTIM-LATENCE</td><td>Pôle Cloud</td><td>6 400,00 €</td><td>64 %</td><td>Revue requise</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <script>
+    // Compteur de clics global
+    let totalClicks = 0;
+    const clickCounter = document.getElementById('click-counter');
+    document.addEventListener('click', () => {
+      totalClicks++;
+      clickCounter.textContent = totalClicks;
+    });
+
+    // Mode Travail (Boss Key) & Reset
+    const bossOverlay = document.getElementById('boss-overlay');
+    function toggleBossMode() {
+      bossOverlay.style.display = bossOverlay.style.display === 'block' ? 'none' : 'block';
+    }
+    document.getElementById('boss-btn').addEventListener('click', toggleBossMode);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleBossMode();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      document.body.className = '';
+      gravityOff = false;
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('fallen'));
+    });
+
     // 1. Gros bouton rouge -> Faux BSOD
     const nukeBtn = document.getElementById('nuke-btn');
     const nukeStatus = document.getElementById('nuke-status');
@@ -351,32 +515,8 @@
       }, 700);
     });
 
-    // 2. Bouton fuyard
-    const zone = document.getElementById('runaway-zone');
-    const runBtn = document.getElementById('runaway-btn');
-    const taunts = [
-      "Trop lent !", "Presque...", "Non merci", "Raté !",
-      "Arrête d'essayer", "404 : Clic introuvable", "Nice try"
-    ];
-    let escapes = 0;
-
-    function dodge() {
-      escapes++;
-      const maxX = zone.clientWidth - runBtn.offsetWidth - 10;
-      const maxY = zone.clientHeight - runBtn.offsetHeight - 10;
-      runBtn.style.left = Math.max(5, Math.floor(Math.random() * maxX)) + 'px';
-      runBtn.style.top = Math.max(5, Math.floor(Math.random() * maxY)) + 'px';
-      runBtn.textContent = taunts[escapes % taunts.length];
-    }
-
-    runBtn.addEventListener('mouseover', dodge);
-    runBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); });
-    runBtn.addEventListener('click', () => {
-      runBtn.textContent = "Respect. T'as gagné 🏆";
-    });
-
-    // 3. Envoi via Webhook Discord (texte + image via FormData)
-    const WEBHOOK_URL = "TON_URL_WEBHOOK_DISCORD_ICI";
+    // 2. Webhook Discord (texte + image)
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1577441338419454003/k7slF1EaLYXkuW-EPG5hVmgzLb8ZnXxK3r1YGj-06_fCuYIarSuArQP-F7rUQTBAyN7W";
     const discordForm = document.getElementById('discord-form');
     const discordBtn = document.getElementById('discord-btn');
     const discordStatus = document.getElementById('discord-status');
@@ -405,6 +545,7 @@
 
     discordForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const url = WEBHOOK_URL.trim();
       const author = document.getElementById('discord-author').value.trim() || "Anonyme (/fun)";
       const message = document.getElementById('discord-msg').value.trim();
       const file = fileInput.files[0];
@@ -413,8 +554,8 @@
         discordStatus.textContent = "⚠️ Écris un message ou choisis une image.";
         return;
       }
-      if (WEBHOOK_URL === "https://discord.com/api/webhooks/1577441338419454003/k7slF1EaLYXkuW-EPG5hVmgzLb8ZnXxK3r1YGj-06_fCuYIarSuArQP-F7rUQTBAyN7W") {
-        discordStatus.textContent = "⚠️ Configure d'abord l'URL du webhook dans le code HTML.";
+      if (!/^https:\/\/(discord\.com|discordapp\.com)\/api\/webhooks\/\d+\/[\w-]+$/.test(url)) {
+        discordStatus.textContent = "⚠️ URL webhook invalide (doit être https://discord.com/api/webhooks/ID/TOKEN).";
         return;
       }
 
@@ -427,18 +568,10 @@
         content: message,
         allowed_mentions: { parse: [] }
       }));
-
-      if (file) {
-        formData.append("files[0]", file);
-      }
+      if (file) formData.append("files[0]", file);
 
       try {
-        // Ne pas définir manuellement l'en-tête Content-Type avec FormData
-        const res = await fetch(WEBHOOK_URL, {
-          method: "POST",
-          body: formData
-        });
-
+        const res = await fetch(url, { method: "POST", body: formData });
         if (res.ok) {
           discordStatus.textContent = "✅ Envoyé sur Discord !";
           document.getElementById('discord-msg').value = "";
@@ -449,13 +582,96 @@
           discordStatus.textContent = `❌ Erreur Discord (HTTP ${res.status}).`;
         }
       } catch (err) {
-        discordStatus.textContent = "❌ Échec de l'envoi (vérifie l'URL du webhook).";
+        discordStatus.textContent = "❌ Erreur réseau lors de l'envoi.";
       } finally {
         setTimeout(() => { discordBtn.disabled = false; }, 3000);
       }
     });
 
-    // 4. Générateur d'excuses
+    // 3. Bouton fuyard
+    const zone = document.getElementById('runaway-zone');
+    const runBtn = document.getElementById('runaway-btn');
+    const taunts = ["Trop lent !", "Presque...", "Non merci", "Raté !", "Arrête d'essayer", "404 : Clic introuvable", "Nice try"];
+    let escapes = 0;
+
+    function dodge() {
+      escapes++;
+      const maxX = zone.clientWidth - runBtn.offsetWidth - 10;
+      const maxY = zone.clientHeight - runBtn.offsetHeight - 10;
+      runBtn.style.left = Math.max(5, Math.floor(Math.random() * maxX)) + 'px';
+      runBtn.style.top = Math.max(5, Math.floor(Math.random() * maxY)) + 'px';
+      runBtn.textContent = taunts[escapes % taunts.length];
+    }
+    runBtn.addEventListener('mouseover', dodge);
+    runBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); });
+    runBtn.addEventListener('click', () => { runBtn.textContent = "Respect. T'as gagné 🏆"; });
+
+    // 4. Téléchargeur de RAM
+    const ramBtn = document.getElementById('ram-btn');
+    const ramBar = document.getElementById('ram-bar');
+    const ramStatus = document.getElementById('ram-status');
+    const ramSteps = [
+      { pct: 18, text: "Connexion aux serveurs de la NASA..." },
+      { pct: 45, text: "Soudure des barrettes virtuellement via Bluetooth..." },
+      { pct: 78, text: "Activation du RGB pour +40% de FPS..." },
+      { pct: 99, text: "Blocage à 99% (comme d'habitude)..." },
+      { pct: 100, text: "✅ 64 Go installés ! Chrome vient déjà d'en manger 63,9 Go." }
+    ];
+
+    ramBtn.addEventListener('click', () => {
+      ramBtn.disabled = true;
+      ramBar.style.width = '0%';
+      let step = 0;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 2.2);
+        gain.gain.setValueAtTime(0.03, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 2.3);
+      } catch (e) {}
+
+      const interval = setInterval(() => {
+        if (step < ramSteps.length) {
+          ramBar.style.width = ramSteps[step].pct + '%';
+          ramStatus.textContent = ramSteps[step].text;
+          step++;
+        } else {
+          clearInterval(interval);
+          ramBtn.disabled = false;
+          ramBtn.textContent = "Télécharger encore 64 Go";
+        }
+      }, 500);
+    });
+
+    // 5. Simulateur Hacker
+    const hackerScreen = document.getElementById('hacker-screen');
+    const hackBtn = document.getElementById('hack-btn');
+    const codeSnippets = [
+      "Initializing quantum socket on 127.0.0.1:1337...\n",
+      "Bypassing firewall with a rubber duck...\n",
+      "SELECT * FROM secrets WHERE password != '123456';\n",
+      "Decrypting mainframe [██████████] 100%\n",
+      "[SUCCESS] Accès root obtenu sur le grille-pain connecté.\n\n"
+    ];
+    let snippetIdx = 0;
+
+    function typeHack() {
+      if (hackerScreen.textContent.startsWith('//')) hackerScreen.textContent = '';
+      hackerScreen.textContent += codeSnippets[snippetIdx % codeSnippets.length];
+      snippetIdx++;
+      hackerScreen.scrollTop = hackerScreen.scrollHeight;
+    }
+    hackerScreen.addEventListener('keydown', (e) => { e.preventDefault(); typeHack(); });
+    hackBtn.addEventListener('click', typeHack);
+
+    // 6. Générateur d'excuses
     const excuses = [
       "Un rayon cosmique a inversé un bit dans la RAM du serveur.",
       "Le stagiaire a trébuché sur le câble fibre de la Belgique.",
@@ -469,7 +685,7 @@
       document.getElementById('excuse-out').textContent = `« ${pick} »`;
     });
 
-    // 5. Faux scan biométrique
+    // 7. Faux scan biométrique
     document.getElementById('scan-btn').addEventListener('click', () => {
       const out = document.getElementById('scan-out');
       out.textContent = "Analyse des paquets en cours...";
@@ -480,14 +696,29 @@
       }, 800);
     });
 
-    // 6. Gravité OFF
+    // 8. Polygraphe
+    const verdicts = [
+      "🟢 VÉRITÉ ABSOLUE (à 99,98%).",
+      "🔴 MENSONGE ÉHONTÉ. Les logs ne mentent jamais.",
+      "🟡 SUSPECT. Trop de caféine fausse le capteur.",
+      "🔴 ALERTE ROUGE : Même ton pare-feu n'y croit pas."
+    ];
+    document.getElementById('lie-btn').addEventListener('click', () => {
+      const out = document.getElementById('lie-out');
+      out.textContent = "Mesure du pouls via la souris...";
+      setTimeout(() => {
+        out.textContent = verdicts[Math.floor(Math.random() * verdicts.length)];
+      }, 900);
+    });
+
+    // 9. Gravité OFF
     let gravityOff = false;
     document.getElementById('gravity-btn').addEventListener('click', () => {
       gravityOff = !gravityOff;
       document.querySelectorAll('.card').forEach((card, i) => {
         setTimeout(() => {
           card.classList.toggle('fallen', gravityOff);
-        }, i * 80);
+        }, i * 70);
       });
     });
   </script>
