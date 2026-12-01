@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>/fun — Zone Non Sécurisée</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #151a24;
+      --accent: #00ff88;
+      --danger: #ff2e55;
+      --text: #e6edf3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, monospace;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: transform 0.4s ease, filter 0.3s ease;
+    }
+
+    body.mode-1998 {
+      background: repeating-linear-gradient(45deg, #ff00ff, #ff00ff 20px, #00ffff 20px, #00ffff 40px);
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive !important;
+      color: #ffff00;
+    }
+
+    body.mode-drunk {
+      animation: drunk 3s infinite ease-in-out;
+    }
+
+    @keyframes drunk {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      25% { transform: rotate(1.5deg) skewX(2deg) scale(1.01); }
+      75% { transform: rotate(-1.5deg) skewX(-2deg) scale(0.99); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 6px); }
+      40% { transform: translate(8px, -6px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 4px); }
+    }
+
+    .shaking { animation: shake 0.25s infinite; }
+
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 0;
+      color: var(--accent);
+      text-shadow: 0 0 15px rgba(0, 255, 136, 0.35);
+    }
+
+    header p {
+      opacity: 0.75;
+      margin-top: 0.5rem;
+    }
+
+    .grid {
+      max-width: 1050px;
+      margin: 1.5rem auto 4rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #263042;
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.6s cubic-bezier(.55,.06,.68,.19), box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      opacity: 0.85;
+      line-height: 1.45;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    button:active { transform: scale(0.96); }
+
+    .btn-green { background: var(--accent); color: #05140c; }
+    .btn-red { background: var(--danger); color: #fff; }
+    .btn-ghost { background: #232b3b; color: var(--text); margin: 0.25rem 0.25rem 0 0; }
+
+    /* Bouton fuyard */
+    #runaway-zone {
+      position: relative;
+      height: 110px;
+      background: #0d1118;
+      border-radius: 10px;
+      border: 1px dashed #2e3a4e;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    #runaway-btn {
+      position: absolute;
+      top: 34px;
+      left: 25%;
+      background: #ffb703;
+      color: #111;
+      white-space: nowrap;
+      transition: top 0.14s ease-out, left 0.14s ease-out;
+    }
+
+    /* Terminal Hacker */
+    #hacker-screen {
+      background: #040705;
+      color: #00ff66;
+      font-family: monospace;
+      font-size: 0.8rem;
+      height: 130px;
+      overflow-y: auto;
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #163824;
+      margin: 0.6rem 0;
+      white-space: pre-wrap;
+    }
+
+    /* Output box */
+    .output {
+      background: #0d1118;
+      border-left: 3px solid var(--accent);
+      padding: 0.65rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+      min-height: 44px;
+    }
+
+    /* Fake BSOD Overlay */
+    #bsod {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0078d7;
+      color: #fff;
+      z-index: 9999;
+      padding: 10vw;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #bsod .sad { font-size: 5rem; margin: 0 0 1rem; }
+    #bsod h2 { font-weight: 400; font-size: 1.6rem; max-width: 700px; }
+
+    /* Gravité */
+    .fallen {
+      transform: translateY(75vh) rotate(16deg) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>~/martinlacroix.be/fun</h1>
+    <p>Laboratoire expérimental d'utilité strictement nulle.</p>
+  </header>
+
+  <main class="grid">
+
+    <!-- 1. Bouton Rouge -->
+    <section class="card">
+      <div>
+        <h2>☢️ Le Gros Bouton Rouge</h2>
+        <p>Conformément au protocole ISO-404, il est strictement interdit d'appuyer sur ce bouton.</p>
+      </div>
+      <div>
+        <button class="btn-red" id="nuke-btn">NE PAS APPUYER</button>
+        <div class="output" id="nuke-status">Statut du système : Stable (pour l'instant).</div>
+      </div>
+    </section>
+
+    <!-- 2. Bouton Fuyard -->
+    <section class="card">
+      <div>
+        <h2>🍪 Consentement RGPD Quantique</h2>
+        <p>Clique sur le bouton pour refuser les cookies publicitaires télépathiques.</p>
+      </div>
+      <div id="runaway-zone">
+        <button id="runaway-btn">Tout refuser</button>
+      </div>
+    </section>
+
+    <!-- 3. Hacker de film -->
+    <section class="card">
+      <div>
+        <h2>💻 Simulateur de Hacker Hollywood</h2>
+        <p>Clique dans la boîte noire et tape n'importe quoi sur ton clavier (ou clique sur le bouton).</p>
+        <div id="hacker-screen" tabindex="0">// Clique ici et martèle ton clavier...</div>
+      </div>
+      <button class="btn-green" id="hack-btn">Injecter le mainframe</button>
+    </section>
+
+    <!-- 4. Générateur d'excuses IT -->
+    <section class="card">
+      <div>
+        <h2>🎲 Générateur d'Excuses Techniques</h2>
+        <p>Un serveur crash ou un projet en retard ? Génère une justification irréfutable.</p>
+        <div class="output" id="excuse-out">Clique pour générer une excuse...</div>
+      </div>
+      <button class="btn-green" id="excuse-btn">Nouvelle excuse</button>
+    </section>
+
+    <!-- 5. Scanner de navigateur absurde -->
+    <section class="card">
+      <div>
+        <h2>👁️ Analyse Biométrique Distant</h2>
+        <p>Notre IA analyse ta posture et ton taux de caféine via les ondes Wi-Fi.</p>
+        <div class="output" id="scan-out">En attente de scan...</div>
+      </div>
+      <button class="btn-green" id="scan-btn">Lancer le scan</button>
+    </section>
+
+    <!-- 6. Sabotage visuel -->
+    <section class="card">
+      <div>
+        <h2>🌀 Sabotage de l'Interface</h2>
+        <p>Teste les limites de ton navigateur avec des modes d'affichage douteux.</p>
+      </div>
+      <div>
+        <button class="btn-ghost" onclick="document.body.classList.toggle('mode-1998')">Mode Web 1998</button>
+        <button class="btn-ghost" onclick="document.body.classList.toggle('mode-drunk')">Mode 3h du mat'</button>
+        <button class="btn-ghost" onclick="toggleGravity()">Gravité OFF</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Faux Écran Bleu -->
+  <div id="bsod">
+    <div class="sad">:(</div>
+    <h2>Votre ordinateur a rencontré un excès de curiosité et doit redémarrer. Nous collectons simplement des mèmes avant de relancer le système.</h2>
+    <p id="bsod-pct">0% achevé</p>
+    <p style="margin-top:2rem; font-size:0.9rem; opacity:0.85;">Code d'arrêt : PEBKAC_CURIOSITY_OVERFLOW</p>
+  </div>
+
+  <script>
+    // 1. Gros bouton rouge -> Faux BSOD
+    const nukeBtn = document.getElementById('nuke-btn');
+    const nukeStatus = document.getElementById('nuke-status');
+    const bsod = document.getElementById('bsod');
+    const bsodPct = document.getElementById('bsod-pct');
+
+    nukeBtn.addEventListener('click', () => {
+      let count = 3;
+      document.body.classList.add('shaking');
+      nukeBtn.disabled = true;
+
+      const timer = setInterval(() => {
+        if (count > 0) {
+          nukeStatus.textContent = `⚠️ Suppression de System32 dans ${count}...`;
+          count--;
+        } else {
+          clearInterval(timer);
+          document.body.classList.remove('shaking');
+          bsod.style.display = 'block';
+          let pct = 0;
+          const pctTimer = setInterval(() => {
+            pct += 25;
+            bsodPct.textContent = `${pct}% achevé`;
+            if (pct >= 100) {
+              clearInterval(pctTimer);
+              setTimeout(() => {
+                bsod.style.display = 'none';
+                nukeBtn.disabled = false;
+                nukeStatus.textContent = "😂 C'était un faux écran bleu. Mais t'as eu chaud.";
+              }, 900);
+            }
+          }, 450);
+        }
+      }, 700);
+    });
+
+    // 2. Bouton fuyard
+    const zone = document.getElementById('runaway-zone');
+    const runBtn = document.getElementById('runaway-btn');
+    const taunts = [
+      "Trop lent !", "Presque...", "Non merci", "Raté !",
+      "Arrête d'essayer", "404 : Clic introuvable", "Nice try"
+    ];
+    let escapes = 0;
+
+    function dodge() {
+      escapes++;
+      const maxX = zone.clientWidth - runBtn.offsetWidth - 10;
+      const maxY = zone.clientHeight - runBtn.offsetHeight - 10;
+      runBtn.style.left = Math.max(5, Math.floor(Math.random() * maxX)) + 'px';
+      runBtn.style.top = Math.max(5, Math.floor(Math.random() * maxY)) + 'px';
+      runBtn.textContent = taunts[escapes % taunts.length];
+    }
+
+    runBtn.addEventListener('mouseover', dodge);
+    runBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); });
+    runBtn.addEventListener('click', () => {
+      runBtn.textContent = "Respect. T'as gagné 🏆";
+    });
+
+    // 3. Simulateur Hacker
+    const screen = document.getElementById('hacker-screen');
+    const hackBtn = document.getElementById('hack-btn');
+    const codeSnippets = [
+      "Initializing quantum socket on 127.0.0.1:1337...\n",
+      "Bypassing firewall with a rubber duck...\n",
+      "SELECT * FROM secrets WHERE password != '123456';\n",
+      "Decrypting mainframe [██████████] 100%\n",
+      "[SUCCESS] Accès root obtenu sur le grille-pain connecté.\n\n"
+    ];
+    let snippetIdx = 0;
+
+    function typeHack() {
+      if (screen.textContent.startsWith('//')) screen.textContent = '';
+      screen.textContent += codeSnippets[snippetIdx % codeSnippets.length];
+      snippetIdx++;
+      screen.scrollTop = screen.scrollHeight;
+    }
+
+    screen.addEventListener('keydown', (e) => { e.preventDefault(); typeHack(); });
+    hackBtn.addEventListener('click', typeHack);
+
+    // 4. Générateur d'excuses
+    const excuses = [
+      "Un rayon cosmique a inversé un bit dans la RAM du serveur.",
+      "Le stagiaire a trébuché sur le câble fibre de la Belgique.",
+      "C'est un problème de propagation DNS (la réponse universelle).",
+      "Mon conteneur Docker a décidé de prendre sa retraite anticipée.",
+      "Le pare-feu a bloqué mon propre cerveau par mesure de sécurité.",
+      "Ça marchait parfaitement sur ma machine il y a 4 minutes."
+    ];
+    document.getElementById('excuse-btn').addEventListener('click', () => {
+      const pick = excuses[Math.floor(
