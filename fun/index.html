@@ -119,7 +119,6 @@
     .btn-red { background: var(--danger); color: #fff; }
     .btn-ghost { background: #232b3b; color: var(--text); margin: 0.25rem 0.25rem 0 0; }
 
-    /* Bouton fuyard */
     #runaway-zone {
       position: relative;
       height: 110px;
@@ -140,7 +139,6 @@
       transition: top 0.14s ease-out, left 0.14s ease-out;
     }
 
-    /* Terminal Hacker */
     #hacker-screen {
       background: #040705;
       color: #00ff66;
@@ -155,7 +153,6 @@
       white-space: pre-wrap;
     }
 
-    /* Output box */
     .output {
       background: #0d1118;
       border-left: 3px solid var(--accent);
@@ -166,7 +163,6 @@
       min-height: 44px;
     }
 
-    /* Fake BSOD Overlay */
     #bsod {
       display: none;
       position: fixed;
@@ -181,7 +177,6 @@
     #bsod .sad { font-size: 5rem; margin: 0 0 1rem; }
     #bsod h2 { font-weight: 400; font-size: 1.6rem; max-width: 700px; }
 
-    /* Gravité */
     .fallen {
       transform: translateY(75vh) rotate(16deg) !important;
     }
@@ -196,7 +191,6 @@
 
   <main class="grid">
 
-    <!-- 1. Bouton Rouge -->
     <section class="card">
       <div>
         <h2>☢️ Le Gros Bouton Rouge</h2>
@@ -208,7 +202,6 @@
       </div>
     </section>
 
-    <!-- 2. Bouton Fuyard -->
     <section class="card">
       <div>
         <h2>🍪 Consentement RGPD Quantique</h2>
@@ -219,7 +212,6 @@
       </div>
     </section>
 
-    <!-- 3. Hacker de film -->
     <section class="card">
       <div>
         <h2>💻 Simulateur de Hacker Hollywood</h2>
@@ -229,7 +221,6 @@
       <button class="btn-green" id="hack-btn">Injecter le mainframe</button>
     </section>
 
-    <!-- 4. Générateur d'excuses IT -->
     <section class="card">
       <div>
         <h2>🎲 Générateur d'Excuses Techniques</h2>
@@ -239,7 +230,6 @@
       <button class="btn-green" id="excuse-btn">Nouvelle excuse</button>
     </section>
 
-    <!-- 5. Scanner de navigateur absurde -->
     <section class="card">
       <div>
         <h2>👁️ Analyse Biométrique Distant</h2>
@@ -249,7 +239,6 @@
       <button class="btn-green" id="scan-btn">Lancer le scan</button>
     </section>
 
-    <!-- 6. Sabotage visuel -->
     <section class="card">
       <div>
         <h2>🌀 Sabotage de l'Interface</h2>
@@ -258,13 +247,12 @@
       <div>
         <button class="btn-ghost" onclick="document.body.classList.toggle('mode-1998')">Mode Web 1998</button>
         <button class="btn-ghost" onclick="document.body.classList.toggle('mode-drunk')">Mode 3h du mat'</button>
-        <button class="btn-ghost" onclick="toggleGravity()">Gravité OFF</button>
+        <button class="btn-ghost" id="gravity-btn">Gravité OFF</button>
       </div>
     </section>
 
   </main>
 
-  <!-- Faux Écran Bleu -->
   <div id="bsod">
     <div class="sad">:(</div>
     <h2>Votre ordinateur a rencontré un excès de curiosité et doit redémarrer. Nous collectons simplement des mèmes avant de relancer le système.</h2>
@@ -334,7 +322,7 @@
     });
 
     // 3. Simulateur Hacker
-    const screen = document.getElementById('hacker-screen');
+    const hackerScreen = document.getElementById('hacker-screen');
     const hackBtn = document.getElementById('hack-btn');
     const codeSnippets = [
       "Initializing quantum socket on 127.0.0.1:1337...\n",
@@ -346,13 +334,13 @@
     let snippetIdx = 0;
 
     function typeHack() {
-      if (screen.textContent.startsWith('//')) screen.textContent = '';
-      screen.textContent += codeSnippets[snippetIdx % codeSnippets.length];
+      if (hackerScreen.textContent.startsWith('//')) hackerScreen.textContent = '';
+      hackerScreen.textContent += codeSnippets[snippetIdx % codeSnippets.length];
       snippetIdx++;
-      screen.scrollTop = screen.scrollHeight;
+      hackerScreen.scrollTop = hackerScreen.scrollHeight;
     }
 
-    screen.addEventListener('keydown', (e) => { e.preventDefault(); typeHack(); });
+    hackerScreen.addEventListener('keydown', (e) => { e.preventDefault(); typeHack(); });
     hackBtn.addEventListener('click', typeHack);
 
     // 4. Générateur d'excuses
@@ -365,4 +353,31 @@
       "Ça marchait parfaitement sur ma machine il y a 4 minutes."
     ];
     document.getElementById('excuse-btn').addEventListener('click', () => {
-      const pick = excuses[Math.floor(
+      const pick = excuses[Math.floor(Math.random() * excuses.length)];
+      document.getElementById('excuse-out').textContent = `« ${pick} »`;
+    });
+
+    // 5. Faux scan biométrique
+    document.getElementById('scan-btn').addEventListener('click', () => {
+      const out = document.getElementById('scan-out');
+      out.textContent = "Analyse des paquets en cours...";
+      setTimeout(() => {
+        const res = window.screen ? `${window.screen.width}x${window.screen.height}` : "inconnue";
+        const cores = navigator.hardwareConcurrency || "quelques";
+        out.textContent = `Résolution : ${res} | Cœurs CPU : ${cores} | Taux de procrastination détecté : 94.7%.`;
+      }, 800);
+    });
+
+    // 6. Gravité OFF
+    let gravityOff = false;
+    document.getElementById('gravity-btn').addEventListener('click', () => {
+      gravityOff = !gravityOff;
+      document.querySelectorAll('.card').forEach((card, i) => {
+        setTimeout(() => {
+          card.classList.toggle('fallen', gravityOff);
+        }, i * 80);
+      });
+    });
+  </script>
+</body>
+</html>
