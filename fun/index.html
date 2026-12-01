@@ -148,7 +148,7 @@
       margin-top: 0.5rem;
     }
 
-    .discord-form input,
+    .discord-form input[type="text"],
     .discord-form textarea {
       width: 100%;
       background: #0d1118;
@@ -161,10 +161,40 @@
       resize: vertical;
     }
 
-    .discord-form input:focus,
+    .discord-form input[type="text"]:focus,
     .discord-form textarea:focus {
       outline: none;
       border-color: var(--accent);
+    }
+
+    .file-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0d1118;
+      border: 1px dashed #2e3a4e;
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #b8c4d4;
+    }
+
+    .file-label:hover {
+      border-color: var(--accent);
+    }
+
+    #discord-file {
+      display: none;
+    }
+
+    #img-preview {
+      display: none;
+      max-height: 110px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #2e3a4e;
     }
 
     .output {
@@ -229,10 +259,16 @@
     <section class="card">
       <div>
         <h2>📨 Boîte aux Lettres Discord</h2>
-        <p>Envoie un message directement sur mon serveur Discord depuis cette page.</p>
+        <p>Envoie un message ou une image directement sur mon serveur Discord.</p>
         <form class="discord-form" id="discord-form">
           <input type="text" id="discord-author" maxlength="32" placeholder="Ton pseudo (optionnel)" />
-          <textarea id="discord-msg" rows="2" maxlength="500" placeholder="Écris ton message ici..." required></textarea>
+          <textarea id="discord-msg" rows="2" maxlength="500" placeholder="Écris ton message ici..."></textarea>
+          <label class="file-label" for="discord-file">
+            <span id="file-name">📎 Joindre une image (max 10 Mo)</span>
+            <span>Parcourir</span>
+          </label>
+          <input type="file" id="discord-file" accept="image/*" />
+          <img id="img-preview" alt="Aperçu" />
           <button type="submit" class="btn-green" id="discord-btn">Envoyer sur Discord</button>
         </form>
       </div>
@@ -339,18 +375,44 @@
       runBtn.textContent = "Respect. T'as gagné 🏆";
     });
 
-    // 3. Envoi via Webhook Discord
-    const WEBHOOK_URL = "https://discord.com/api/webhooks/1577441338419454003/k7slF1EaLYXkuW-EPG5hVmgzLb8ZnXxK3r1YGj-06_fCuYIarSuArQP-F7rUQTBAyN7W";
+    // 3. Envoi via Webhook Discord (texte + image via FormData)
+    const WEBHOOK_URL = "TON_URL_WEBHOOK_DISCORD_ICI";
     const discordForm = document.getElementById('discord-form');
     const discordBtn = document.getElementById('discord-btn');
     const discordStatus = document.getElementById('discord-status');
+    const fileInput = document.getElementById('discord-file');
+    const fileNameLabel = document.getElementById('file-name');
+    const imgPreview = document.getElementById('img-preview');
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) {
+        fileNameLabel.textContent = "📎 Joindre une image (max 10 Mo)";
+        imgPreview.style.display = "none";
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        discordStatus.textContent = "⚠️ Image trop lourde (limite Discord : 10 Mo).";
+        fileInput.value = "";
+        fileNameLabel.textContent = "📎 Joindre une image (max 10 Mo)";
+        imgPreview.style.display = "none";
+        return;
+      }
+      fileNameLabel.textContent = `🖼️ ${file.name}`;
+      imgPreview.src = URL.createObjectURL(file);
+      imgPreview.style.display = "block";
+    });
 
     discordForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const author = document.getElementById('discord-author').value.trim() || "Anonyme (/fun)";
       const message = document.getElementById('discord-msg').value.trim();
+      const file = fileInput.files[0];
 
-      if (!message) return;
+      if (!message && !file) {
+        discordStatus.textContent = "⚠️ Écris un message ou choisis une image.";
+        return;
+      }
       if (WEBHOOK_URL === "TON_URL_WEBHOOK_DISCORD_ICI") {
         discordStatus.textContent = "⚠️ Configure d'abord l'URL du webhook dans le code HTML.";
         return;
@@ -359,20 +421,30 @@
       discordBtn.disabled = true;
       discordStatus.textContent = "Envoi en cours...";
 
+      const formData = new FormData();
+      formData.append("payload_json", JSON.stringify({
+        username: author,
+        content: message,
+        allowed_mentions: { parse: [] }
+      }));
+
+      if (file) {
+        formData.append("files[0]", file);
+      }
+
       try {
+        // Ne pas définir manuellement l'en-tête Content-Type avec FormData
         const res = await fetch(WEBHOOK_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            username: author,
-            content: message,
-            allowed_mentions: { parse: [] } // Bloque @everyone / @here et les pings
-          })
+          body: formData
         });
 
         if (res.ok) {
-          discordStatus.textContent = "✅ Message envoyé sur Discord !";
+          discordStatus.textContent = "✅ Envoyé sur Discord !";
           document.getElementById('discord-msg').value = "";
+          fileInput.value = "";
+          fileNameLabel.textContent = "📎 Joindre une image (max 10 Mo)";
+          imgPreview.style.display = "none";
         } else {
           discordStatus.textContent = `❌ Erreur Discord (HTTP ${res.status}).`;
         }
