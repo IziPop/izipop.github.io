@@ -180,31 +180,136 @@
       font-family: monospace;
     }
 
-    .timeline {
+    /* Projet mis en avant avec câble de liaison */
+    .project-featured {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .project-featured:hover { border-color: var(--accent); }
+
+    .project-featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .project-featured-header h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.15rem;
+    }
+
+    .project-featured-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 680px;
+    }
+
+    .hardware-demo-bridge {
+      display: grid;
+      grid-template-columns: 1fr 90px 1.25fr;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+
+    .media-slot {
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
-      border-left: 2px solid var(--border);
-      padding-left: 1.35rem;
-      margin-left: 0.4rem;
+      gap: 0.45rem;
     }
 
-    .timeline-item { position: relative; }
-    .timeline-item::before {
-      content: "";
+    .media-label {
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .media-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      border: 1.5px dashed #2e3b55;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .media-frame img {
       position: absolute;
-      left: -1.72rem;
-      top: 0.35rem;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .timeline-date { font-family: monospace; font-size: 0.85rem; color: var(--accent); }
-    .timeline-item h3 { margin: 0.2rem 0; font-size: 1.05rem; }
-    .timeline-place { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.35rem; }
-    .timeline-item ul { margin: 0.35rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; }
+    .placeholder-hint {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .placeholder-hint code {
+      display: inline-block;
+      margin-top: 0.35rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.76rem;
+    }
+
+    .cable-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: monospace;
+      font-size: 0.72rem;
+      gap: 0.25rem;
+    }
+
+    .cable-svg {
+      width: 100%;
+      height: 36px;
+      overflow: visible;
+    }
+
+    .cable-pulse {
+      stroke-dasharray: 8 14;
+      animation: dataFlow 1.4s linear infinite;
+    }
+
+    @keyframes dataFlow {
+      to { stroke-dashoffset: -22; }
+    }
+
+    @media (max-width: 768px) {
+      .hardware-demo-bridge { grid-template-columns: 1fr; }
+      .cable-connector { padding: 0.35rem 0; }
+      .cable-svg {
+        width: 36px;
+        height: 44px;
+        transform: rotate(90deg);
+      }
+    }
 
     footer {
       text-align: center;
@@ -223,8 +328,8 @@
       <div class="nav-links">
         <a href="#competences">Compétences</a>
         <a href="#projets">Projets</a>
-        <a href="#parcours">Parcours</a>
         <a href="#contact">Contact</a>
+        <a href="/fun">/fun</a>
       </div>
     </div>
   </nav>
@@ -239,11 +344,11 @@
       <h1>Martin Lacroix</h1>
       <p class="subtitle">
         Étudiant en 3<sup>e</sup> année de <strong>Bachelier en Sécurité des Systèmes Informatiques</strong> à l'Hénallux (Namur).
-        ####################
+        <!-- Remplace ou complète cette ligne avec ta phrase d'accroche -->
       </p>
       <div class="cta-group">
         <a href="#contact" class="btn btn-primary">Me contacter</a>
-        <a href="https://github.com/IziPop" target="_blank" class="btn btn-secondary">GitHub (@IziPop)</a>
+        <a href="https://github.com/IziPop" target="_blank" rel="noopener" class="btn btn-secondary">GitHub (@IziPop)</a>
       </div>
     </section>
 
@@ -266,7 +371,7 @@
 
         <div class="card">
           <h3>🖥️ Systèmes & Réseaux</h3>
-          <p>Linux, Windows, Active Directory, firewall, VPN, Wi-Fi </p>
+          <p>Linux, Windows, Active Directory, firewall, VPN, Wi-Fi</p>
           <div class="tags">
             <span class="tag">Palo Alto</span>
             <span class="tag">Cisco</span>
@@ -289,7 +394,7 @@
 
         <div class="card">
           <h3>💻 Développement & Données</h3>
-          <p>Langages de programmation & base de données</p>
+          <p>Langages de programmation & bases de données</p>
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">Bash</span>
@@ -318,31 +423,69 @@
 
     <section id="projets">
       <h2>Projets</h2>
-        <article class="card">
-          <h3>Outil HID Wi-Fi sur Raspberry Pi Pico W</h3>
-          <p>Prototypage en CircuitPython d'un périphérique USB HID pilotable à distance via Wi-Fi pour les tests de sécurité physique.</p>
+      <article class="project-featured">
+        <div class="project-featured-header">
+          <div>
+            <h3>🔌 Outil HID Wi-Fi sur Raspberry Pi Pico W</h3>
+            <p>
+              Prototypage en CircuitPython d'un périphérique USB HID pilotable à distance via interface web Wi-Fi
+              pour l'automatisation de commandes et les tests d'intrusion physique (BadUSB).
+            </p>
+          </div>
           <div class="tags">
             <span class="tag">CircuitPython</span>
-            <span class="tag">Pico W</span>
+            <span class="tag">Raspberry Pi Pico W</span>
             <span class="tag">USB HID</span>
+            <span class="tag">Wi-Fi</span>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="parcours">
-      <h2>Formation & Parcours</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">2024 – Présent (3e année)</div>
-          <h3>Bachelier en Sécurité des Systèmes Informatiques</h3>
-          <div class="timeline-place">Hénallux — Namur</div>
-          <ul>
-            <li>Administration avancée Linux & Windows Server, sécurité réseau, cryptographie et gouvernance.</li>
-            <li>Stage de fin d'études de 14 semaines prévu du 1er février au 7 mai 2027.</li>
-          </ul>
         </div>
-      </div>
+
+        <div class="hardware-demo-bridge">
+          <!-- Emplacement 1 : Photo du matériel -->
+          <div class="media-slot">
+            <div class="media-label">
+              <span>01. HARDWARE</span>
+              <span>USB-A / Micro-USB</span>
+            </div>
+            <div class="media-frame">
+              <!-- Décommente la ligne ci-dessous quand tu as ton image : -->
+              <!-- <img src="/assets/pico-w.jpg" alt="Raspberry Pi Pico W HID" /> -->
+              <div class="placeholder-hint">
+                📷 Emplacement photo du Pico W<br />
+                <code>assets/pico-w.jpg</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Câble de liaison -->
+          <div class="cable-connector" aria-hidden="true">
+            <span>HID</span>
+            <svg class="cable-svg" viewBox="0 0 90 36" fill="none">
+              <rect x="0" y="11" width="12" height="14" rx="2" fill="#232d42" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M12 18 C 32 18, 32 8, 45 18 C 58 28, 58 18, 78 18" stroke="#232d42" stroke-width="4" stroke-linecap="round"/>
+              <path class="cable-pulse" d="M12 18 C 32 18, 32 8, 45 18 C 58 28, 58 18, 78 18" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="78" y="11" width="12" height="14" rx="2" fill="#232d42" stroke="#38bdf8" stroke-width="1.5"/>
+            </svg>
+            <span>USB</span>
+          </div>
+
+          <!-- Emplacement 2 : GIF / Mini démo -->
+          <div class="media-slot">
+            <div class="media-label">
+              <span>02. MINI DÉMO</span>
+              <span>Injection payload</span>
+            </div>
+            <div class="media-frame">
+              <!-- Décommente la ligne ci-dessous quand tu as ton GIF : -->
+              <!-- <img src="/assets/pico-demo.gif" alt="Démonstration injection HID" /> -->
+              <div class="placeholder-hint">
+                🎬 Emplacement GIF de démonstration<br />
+                <code>assets/pico-demo.gif</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section id="contact">
@@ -351,7 +494,7 @@
         <p>Disponible pour échanger autour d'un stage en cybersécurité ou d'un projet technique.</p>
         <div class="cta-group">
           <a href="mailto:martin@martinlacroix.be" class="btn btn-primary">martin@martinlacroix.be</a>
-          <a href="https://github.com/IziPop" target="_blank" class="btn btn-secondary">GitHub</a>
+          <a href="https://github.com/IziPop" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
         </div>
       </div>
     </section>
