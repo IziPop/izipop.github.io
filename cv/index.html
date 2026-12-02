@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Martin Lacroix — Sécurité des Systèmes Informatiques</title>
+  <title>Martin Lacroix</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -239,7 +239,7 @@
       <h1>Martin Lacroix</h1>
       <p class="subtitle">
         Étudiant en 3<sup>e</sup> année de <strong>Bachelier en Sécurité des Systèmes Informatiques</strong> à l'Hénallux (Namur).
-        Passionné par l'administration système, la cybersécurité et l'automatisation.
+        ####################
       </p>
       <div class="cta-group">
         <a href="#contact" class="btn btn-primary">Me contacter</a>
@@ -251,69 +251,73 @@
       <h2>Compétences</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>🛡️ Sécurité Défensive & Réseau</h3>
-          <p>Durcissement de systèmes, segmentation réseau et détection d'intrusion.</p>
+          <h3>🛡️ Sécurité défensive & offensive</h3>
+          <p>Analyse de vulnérabilités, pentest, sécurité applicative, réponse aux incidents & forensique</p>
           <div class="tags">
-            <span class="tag">SELinux</span>
-            <span class="tag">PAM</span>
-            <span class="tag">nftables</span>
-            <span class="tag">pfSense</span>
-            <span class="tag">Snort IDS</span>
+            <span class="tag">Ghidra</span>
+            <span class="tag">GDB</span>
+            <span class="tag">Wireshark</span>
+            <span class="tag">Nmap</span>
+            <span class="tag">LinPEAS</span>
+            <span class="tag">WinPEAS</span>
+            <span class="tag">Burp Suite</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🖥️ Systèmes & Réseaux</h3>
+          <p>Linux, Windows, Active Directory, firewall, VPN, Wi-Fi </p>
+          <div class="tags">
+            <span class="tag">Palo Alto</span>
+            <span class="tag">Cisco</span>
             <span class="tag">OpenVPN</span>
-            <span class="tag">VLAN</span>
+            <span class="tag">NFTables</span>
+            <span class="tag">802.1X</span>
           </div>
         </div>
 
         <div class="card">
-          <h3>⚔️ Sécurité Offensive & Audit</h3>
-          <p>Tests d'intrusion, analyse de vulnérabilités web et pivoting réseau.</p>
+          <h3>📦 Virtualisation & Conteneurs</h3>
+          <p>Déploiement de machines virtuelles et d'environnements conteneurisés</p>
           <div class="tags">
-            <span class="tag">Pentest Web</span>
-            <span class="tag">SQLi / XSS / CSRF</span>
-            <span class="tag">Ligolo-ng</span>
-            <span class="tag">Analyse réseau</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>🖥️ Systèmes & Virtualisation</h3>
-          <p>Déploiement et administration d'environnements Linux, Windows et conteneurs.</p>
-          <div class="tags">
-            <span class="tag">Linux (Arch / Debian)</span>
-            <span class="tag">Windows Server</span>
-            <span class="tag">Radius / NPS</span>
             <span class="tag">QEMU / KVM</span>
-            <span class="tag">Docker / Podman</span>
+            <span class="tag">VirtualBox</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Podman</span>
           </div>
         </div>
 
         <div class="card">
-          <h3>💻 Développement & Scripting</h3>
-          <p>Automatisation de tâches d'administration, outillage et développement web.</p>
+          <h3>💻 Développement & Données</h3>
+          <p>Langages de programmation & base de données</p>
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">Bash</span>
             <span class="tag">PowerShell</span>
             <span class="tag">C</span>
+            <span class="tag">PHP</span>
+            <span class="tag">HTML</span>
             <span class="tag">SQL</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⚖️ Gouvernance & Conformité</h3>
+          <p>Gestion des risques cyber, mise en conformité réglementaire et cadres normatifs</p>
+          <div class="tags">
+            <span class="tag">NIS2</span>
+            <span class="tag">CyFun</span>
+            <span class="tag">EBIOS RM</span>
+            <span class="tag">ISO 27001</span>
+            <span class="tag">ISO 27002</span>
+            <span class="tag">ISO 27005</span>
           </div>
         </div>
       </div>
     </section>
 
     <section id="projets">
-      <h2>Projets & Labs</h2>
-      <div class="grid-2">
-        <article class="card">
-          <h3>Laboratoire Réseau & Sécurité Virtualisé</h3>
-          <p>Infrastructures multi-VM sous QEMU/KVM intégrant pare-feu pfSense, segmentation VLAN, sonde IDS Snort et authentification Radius.</p>
-          <div class="tags">
-            <span class="tag">QEMU/KVM</span>
-            <span class="tag">pfSense</span>
-            <span class="tag">Snort</span>
-          </div>
-        </article>
-
+      <h2>Projets</h2>
         <article class="card">
           <h3>Outil HID Wi-Fi sur Raspberry Pi Pico W</h3>
           <p>Prototypage en CircuitPython d'un périphérique USB HID pilotable à distance via Wi-Fi pour les tests de sécurité physique.</p>
