@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Martin Lacroix — Sécurité des Systèmes Informatiques</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-hover: #182032;
+      --border: #232d42;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3.2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "#";
+      color: var(--accent);
+      font-family: monospace;
+    }
+
+    .hero { padding: 4rem 0 3.2rem; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 0 0 0.6rem;
+      line-height: 1.15;
+    }
+
+    .hero .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 0 1.6rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.68rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .btn-primary { background: var(--accent); color: #06131f; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: var(--accent); }
+    .card h3 { margin: 0 0 0.45rem; font-size: 1.08rem; }
+    .card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: monospace;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      border-left: 2px solid var(--border);
+      padding-left: 1.35rem;
+      margin-left: 0.4rem;
+    }
+
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.72rem;
+      top: 0.35rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .timeline-date { font-family: monospace; font-size: 0.85rem; color: var(--accent); }
+    .timeline-item h3 { margin: 0.2rem 0; font-size: 1.05rem; }
+    .timeline-place { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .timeline-item ul { margin: 0.35rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">martin<span>@lacroix.be</span>:~$</a>
+      <div class="nav-links">
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Recherche de stage en cybersécurité (Février – Mai 2027)
+      </div>
+      <h1>Martin Lacroix</h1>
+      <p class="subtitle">
+        Étudiant en 3<sup>e</sup> année de <strong>Bachelier en Sécurité des Systèmes Informatiques</strong> à l'Hénallux (Namur).
+        Passionné par l'administration système, la cybersécurité et l'automatisation.
+      </p>
+      <div class="cta-group">
+        <a href="#contact" class="btn btn-primary">Me contacter</a>
+        <a href="https://github.com/IziPop" target="_blank" class="btn btn-secondary">GitHub (@IziPop)</a>
+      </div>
+    </section>
+
+    <section id="competences">
+      <h2>Compétences</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🛡️ Sécurité Défensive & Réseau</h3>
+          <p>Durcissement de systèmes, segmentation réseau et détection d'intrusion.</p>
+          <div class="tags">
+            <span class="tag">SELinux</span>
+            <span class="tag">PAM</span>
+            <span class="tag">nftables</span>
+            <span class="tag">pfSense</span>
+            <span class="tag">Snort IDS</span>
+            <span class="tag">OpenVPN</span>
+            <span class="tag">VLAN</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⚔️ Sécurité Offensive & Audit</h3>
+          <p>Tests d'intrusion, analyse de vulnérabilités web et pivoting réseau.</p>
+          <div class="tags">
+            <span class="tag">Pentest Web</span>
+            <span class="tag">SQLi / XSS / CSRF</span>
+            <span class="tag">Ligolo-ng</span>
+            <span class="tag">Analyse réseau</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🖥️ Systèmes & Virtualisation</h3>
+          <p>Déploiement et administration d'environnements Linux, Windows et conteneurs.</p>
+          <div class="tags">
+            <span class="tag">Linux (Arch / Debian)</span>
+            <span class="tag">Windows Server</span>
+            <span class="tag">Radius / NPS</span>
+            <span class="tag">QEMU / KVM</span>
+            <span class="tag">Docker / Podman</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>💻 Développement & Scripting</h3>
+          <p>Automatisation de tâches d'administration, outillage et développement web.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Bash</span>
+            <span class="tag">PowerShell</span>
+            <span class="tag">C</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <h2>Projets & Labs</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Laboratoire Réseau & Sécurité Virtualisé</h3>
+          <p>Infrastructures multi-VM sous QEMU/KVM intégrant pare-feu pfSense, segmentation VLAN, sonde IDS Snort et authentification Radius.</p>
+          <div class="tags">
+            <span class="tag">QEMU/KVM</span>
+            <span class="tag">pfSense</span>
+            <span class="tag">Snort</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Outil HID Wi-Fi sur Raspberry Pi Pico W</h3>
+          <p>Prototypage en CircuitPython d'un périphérique USB HID pilotable à distance via Wi-Fi pour les tests de sécurité physique.</p>
+          <div class="tags">
+            <span class="tag">CircuitPython</span>
+            <span class="tag">Pico W</span>
+            <span class="tag">USB HID</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="parcours">
+      <h2>Formation & Parcours</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2024 – Présent (3e année)</div>
+          <h3>Bachelier en Sécurité des Systèmes Informatiques</h3>
+          <div class="timeline-place">Hénallux — Namur</div>
+          <ul>
+            <li>Administration avancée Linux & Windows Server, sécurité réseau, cryptographie et gouvernance.</li>
+            <li>Stage de fin d'études de 14 semaines prévu du 1er février au 7 mai 2027.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>Disponible pour échanger autour d'un stage en cybersécurité ou d'un projet technique.</p>
+        <div class="cta-group">
+          <a href="mailto:martin@martinlacroix.be" class="btn btn-primary">martin@martinlacroix.be</a>
+          <a href="https://github.com/IziPop" target="_blank" class="btn btn-secondary">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Martin Lacroix — Hébergé sur GitHub Pages
+  </footer>
+
+</body>
+</html>
