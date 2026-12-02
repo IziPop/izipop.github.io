@@ -214,7 +214,7 @@
 
     .hardware-demo-bridge {
       display: grid;
-      grid-template-columns: 1fr 140px 1.25fr;
+      grid-template-columns: 1fr 180px 1.25fr;
       align-items: center;
       gap: 0.5rem;
       background: var(--bg);
@@ -390,8 +390,8 @@
       .hardware-demo-bridge { grid-template-columns: 1fr; }
       .cable-connector { padding: 0.35rem 0; }
       .cable-svg {
-        width: 36px;
-        height: 44px;
+        width: 110px;
+        height: 36px; margin: 2.2rem 0;
         transform: rotate(90deg);
       }
     }
@@ -434,6 +434,7 @@
       <div class="cta-group">
         <a href="#contact" class="btn btn-primary">Me contacter</a>
         <a href="https://github.com/IziPop" target="_blank" rel="noopener" class="btn btn-secondary">GitHub (@IziPop)</a>
+        <a href="/assets/cv-martin-lacroix.pdf" target="_blank" rel="noopener" class="btn btn-secondary">📄 CV</a>
       </div>
     </section>
 
@@ -511,10 +512,10 @@
       <article class="project-featured">
         <div class="project-featured-header">
           <div>
-            <h3>🔌 Outil HID Wi-Fi sur Raspberry Pi Pico W</h3>
+            <h3>🔌 BadUSB Wi-Fi – Raspberry Pi Pico W</h3>
             <p>
-              Prototypage en CircuitPython d'un périphérique USB HID pilotable à distance via interface web Wi-Fi
-              pour l'automatisation de commandes et les tests d'intrusion physique (BadUSB).
+              Développement en CircuitPython d'un dispositif BadUSB qui émule un clavier USB (HID). Le Pico W crée son propre point d'accès Wi-Fi,
+              avec une interface web qui permet d'injecter du texte et des scripts à distance.
             </p>
           </div>
           <div class="tags">
@@ -529,8 +530,7 @@
           <!-- Emplacement 1 : Photo du matériel -->
           <div class="media-slot">
             <div class="media-label">
-              <span>01. HARDWARE</span>
-              <span>USB-A / Micro-USB</span>
+              <span>Raspberry Pi Pico W</span>
             </div>
             <div class="media-frame">
               <!-- Décommente la ligne ci-dessous quand tu as ton image : -->
@@ -547,11 +547,11 @@
             <span>HID</span>
             <div class="cable-wrap">
             <div class="key-stream" id="keyStream"></div>
-            <svg class="cable-svg" viewBox="0 0 90 36" fill="none">
+            <svg class="cable-svg" viewBox="0 0 150 36" fill="none">
               <rect x="0" y="11" width="12" height="14" rx="2" fill="#232d42" stroke="#38bdf8" stroke-width="1.5"/>
-              <path d="M12 18 C 32 18, 32 8, 45 18 C 58 28, 58 18, 78 18" stroke="#232d42" stroke-width="4" stroke-linecap="round"/>
-              <path class="cable-pulse" d="M12 18 C 32 18, 32 8, 45 18 C 58 28, 58 18, 78 18" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-              <rect x="78" y="11" width="12" height="14" rx="2" fill="#232d42" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M12 18 C 35 18, 35 8, 54 18 C 73 28, 77 28, 96 18 C 115 8, 115 18, 138 18" stroke="#232d42" stroke-width="4" stroke-linecap="round"/>
+              <path class="cable-pulse" d="M12 18 C 35 18, 35 8, 54 18 C 73 28, 77 28, 96 18 C 115 8, 115 18, 138 18" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="138" y="11" width="12" height="14" rx="2" fill="#232d42" stroke="#38bdf8" stroke-width="1.5"/>
             </svg>
             </div>
             <span>USB</span>
@@ -561,8 +561,7 @@
           <!-- Emplacement 2 : GIF / Mini démo -->
           <div class="media-slot">
             <div class="media-label">
-              <span>02. MINI DÉMO</span>
-              <span>Injection payload</span>
+              <span>Démonstration</span>
             </div>
             <div class="media-frame" style="aspect-ratio: 16 / 9; border-style: solid;">
               <img src="/assets/pico-demo.gif" alt="Démonstration : Win+R, cmd, Ctrl+Shift+Enter puis Alt+Y ouvrent une invite de commandes administrateur" />
@@ -577,7 +576,7 @@
       <div class="card">
         <p>Disponible pour échanger autour d'un stage en cybersécurité ou d'un projet technique.</p>
         <div class="cta-group">
-          <a href="mailto:martin@martinlacroix.be" class="btn btn-primary">martin@martinlacroix.be</a>
+          <a href="mailto:contact@martinlacroix.be" class="btn btn-primary">contact@martinlacroix.be</a>
           <a href="https://github.com/IziPop" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
         </div>
       </div>
