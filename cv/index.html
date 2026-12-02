@@ -214,7 +214,7 @@
 
     .hardware-demo-bridge {
       display: grid;
-      grid-template-columns: 1fr 90px 1.25fr;
+      grid-template-columns: 1fr 140px 1.25fr;
       align-items: center;
       gap: 0.5rem;
       background: var(--bg);
@@ -299,6 +299,91 @@
 
     @keyframes dataFlow {
       to { stroke-dashoffset: -22; }
+    }
+
+    /* Touches de clavier qui sortent du câble */
+    .cable-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .key-stream {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .key-pop {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      animation: keyPop 1.5s cubic-bezier(.2,.8,.3,1) forwards;
+    }
+
+    .key-pop .plus { color: var(--muted); font-size: 0.7rem; }
+
+    .keycap {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-bottom-width: 3px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+    }
+
+    .keycap.mod { color: var(--accent); }
+
+    @keyframes keyPop {
+      0%   { transform: translate(calc(-50% + var(--dx, 0px)), 6px) scale(0.3); opacity: 0; }
+      18%  { transform: translate(calc(-50% + var(--dx, 0px)), -16px) scale(1.12); opacity: 1; }
+      35%  { transform: translate(calc(-50% + var(--dx, 0px)), -24px) scale(1); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx, 0px)), -62px) scale(0.9); opacity: 0; }
+    }
+
+    .typed-line {
+      min-height: 1.2em;
+      margin-top: 0.35rem;
+      color: var(--text);
+      font-family: monospace;
+      font-size: 0.72rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .typed-line .ok { color: #6ee7b7; }
+
+    .caret {
+      display: inline-block;
+      width: 6px;
+      height: 0.95em;
+      margin-left: 1px;
+      vertical-align: text-bottom;
+      background: var(--accent);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cable-pulse, .caret { animation: none; }
+      .key-stream { display: none; }
     }
 
     @media (max-width: 768px) {
@@ -460,13 +545,17 @@
           <!-- Câble de liaison -->
           <div class="cable-connector" aria-hidden="true">
             <span>HID</span>
+            <div class="cable-wrap">
+            <div class="key-stream" id="keyStream"></div>
             <svg class="cable-svg" viewBox="0 0 90 36" fill="none">
               <rect x="0" y="11" width="12" height="14" rx="2" fill="#232d42" stroke="#38bdf8" stroke-width="1.5"/>
               <path d="M12 18 C 32 18, 32 8, 45 18 C 58 28, 58 18, 78 18" stroke="#232d42" stroke-width="4" stroke-linecap="round"/>
               <path class="cable-pulse" d="M12 18 C 32 18, 32 8, 45 18 C 58 28, 58 18, 78 18" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
               <rect x="78" y="11" width="12" height="14" rx="2" fill="#232d42" stroke="#38bdf8" stroke-width="1.5"/>
             </svg>
+            </div>
             <span>USB</span>
+            <div class="typed-line" id="typedLine"><span class="caret"></span></div>
           </div>
 
           <!-- Emplacement 2 : GIF / Mini démo -->
@@ -475,13 +564,8 @@
               <span>02. MINI DÉMO</span>
               <span>Injection payload</span>
             </div>
-            <div class="media-frame">
-              <!-- Décommente la ligne ci-dessous quand tu as ton GIF : -->
-              <!-- <img src="/assets/pico-demo.gif" alt="Démonstration injection HID" /> -->
-              <div class="placeholder-hint">
-                🎬 Emplacement GIF de démonstration<br />
-                <code>assets/pico-demo.gif</code>
-              </div>
+            <div class="media-frame" style="aspect-ratio: 16 / 9; border-style: solid;">
+              <img src="/assets/pico-demo.gif" alt="Démonstration : Win+R, cmd, Ctrl+Shift+Enter puis Alt+Y ouvrent une invite de commandes administrateur" />
             </div>
           </div>
         </div>
@@ -504,6 +588,61 @@
   <footer>
     © 2026 Martin Lacroix — Hébergé sur GitHub Pages
   </footer>
+
+  <script>
+    // Séquence clavier injectée par le Pico W : ouvrir PowerShell en administrateur
+    (function () {
+      const stream = document.getElementById('keyStream');
+      const line = document.getElementById('typedLine');
+      if (!stream || !line) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        line.textContent = 'Win+R › cmd › Ctrl+Shift+Enter › Alt+Y';
+        return;
+      }
+
+      const MODS = ['⊞ Win', 'Ctrl', 'Shift', 'Enter', 'Alt'];
+      const steps = [
+        { keys: ['⊞ Win', 'R'], text: 'Win+R (Exécuter)', wait: 800 },
+        ...'cmd'.split('').map((c, i) => ({
+          keys: [c.toUpperCase()], text: 'cmd'.slice(0, i + 1), wait: 170,
+          dx: (i - 1) * 24
+        })),
+        { keys: ['Ctrl', 'Shift', 'Enter'], text: 'Ctrl+Shift+Enter', wait: 1100 },
+        { keys: ['Alt', 'Y'], text: 'Alt+Y (UAC)', wait: 1100 },
+        { keys: null, text: '<span class="ok">cmd admin ✓</span>', wait: 2600 }
+      ];
+
+      function pop(keys, dx) {
+        const el = document.createElement('div');
+        el.className = 'key-pop';
+        el.style.setProperty('--dx', (dx ?? Math.random() * 16 - 8).toFixed(0) + 'px');
+        keys.forEach((k, i) => {
+          if (i) {
+            const p = document.createElement('span');
+            p.className = 'plus';
+            p.textContent = '+';
+            el.appendChild(p);
+          }
+          const cap = document.createElement('span');
+          cap.className = 'keycap' + (MODS.includes(k) ? ' mod' : '');
+          cap.textContent = k;
+          el.appendChild(cap);
+        });
+        stream.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+
+      let i = 0;
+      function tick() {
+        const s = steps[i];
+        if (s.keys) pop(s.keys, s.dx);
+        line.innerHTML = s.text + '<span class="caret"></span>';
+        i = (i + 1) % steps.length;
+        setTimeout(tick, s.wait);
+      }
+      setTimeout(tick, 600);
+    })();
+  </script>
 
 </body>
 </html>
