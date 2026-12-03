@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Martin Lacroix</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #525659; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .fallback {
+      display: none;
+      position: absolute; inset: 0;
+      align-items: center; justify-content: center;
+      font-family: system-ui, sans-serif; color: #e8e8e6;
+    }
+    .fallback a { color: #8db4dc; }
+  </style>
+</head>
+<body>
+  <!-- Le PDF reste dans /assets : remplace simplement ce fichier par ton vrai CV (même nom : Martin_Lacroix_CV_FR_EN.pdf, page 1 en français, page 2 en anglais). -->
+  <iframe src="/assets/Martin_Lacroix_CV_FR_EN.pdf" title="CV de Martin Lacroix"></iframe>
+  <p class="fallback" id="fallback">
+    <a href="/assets/Martin_Lacroix_CV_FR_EN.pdf">Ouvrir le CV (PDF, FR + EN)</a>
+  </p>
+  <script>
+    // Certains navigateurs mobiles n'affichent pas les PDF intégrés : on propose le lien direct.
+    if (!navigator.pdfViewerEnabled && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      document.querySelector('iframe').remove();
+      document.getElementById('fallback').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
