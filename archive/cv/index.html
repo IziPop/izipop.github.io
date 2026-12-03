@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <meta name="robots" content="noindex" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Martin Lacroix</title>
@@ -317,6 +318,9 @@
       height: 100%;
       object-fit: cover;
     }
+
+    .media-frame.photo-frame { border: 0; background: none; padding: 0; overflow: visible; }
+    .media-frame.photo-frame img { object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
 
     .placeholder-hint {
       color: var(--muted);
@@ -715,13 +719,8 @@
             <div class="media-label">
               <span>Raspberry Pi Pico W</span>
             </div>
-            <div class="media-frame">
-              <!-- Décommente la ligne ci-dessous quand tu as ton image : -->
-              <!-- <img src="/assets/pico-w.jpg" alt="Raspberry Pi Pico W HID" /> -->
-              <div class="placeholder-hint">
-                📷 Emplacement photo du Pico W<br />
-                <code>assets/pico-w.jpg</code>
-              </div>
+            <div class="media-frame photo-frame">
+              <img src="/assets/pico-w.png" width="388" height="149" alt="Raspberry Pi Pico W branché en micro-USB" />
             </div>
           </div>
 
@@ -778,7 +777,6 @@
     <section id="contact">
       <h2>Contact</h2>
       <div class="card">
-        <p>Disponible pour échanger autour d'un stage en cybersécurité ou d'un projet technique.</p>
         <div class="cta-group">
           <a href="mailto:contact@martinlacroix.be" class="btn btn-primary">contact@martinlacroix.be</a>
           <a href="https://github.com/IziPop" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
