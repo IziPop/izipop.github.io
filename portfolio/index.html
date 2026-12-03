@@ -296,6 +296,17 @@
     .edu .years { color: var(--faint); font-size: 0.92rem; white-space: nowrap; }
     .edu .school { grid-column: 1 / -1; color: var(--muted); }
 
+    /* Langues : échelle européenne A1 → C2 */
+    .lang .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; max-width: 360px; }
+    .lang .lvl { color: var(--faint); font-size: 0.92rem; white-space: nowrap; }
+    .lang .scale, .lang .ticks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 360px; }
+    .lang .scale { margin-top: 0.5rem; }
+    .lang .scale i { height: 6px; border-radius: 2px; background: var(--rule); }
+    .lang .scale i.on { background: var(--accent); }
+    .lang .ticks { margin-top: 0.2rem; font-size: 0.7rem; color: var(--faint); text-align: center; }
+    .lang .ticks .cur { color: var(--text); font-weight: 600; }
+    .lang .cert { margin: 0.35rem 0 0; font-size: 0.88rem; color: var(--muted); }
+
     /* Contact */
     .contact-lines { margin: 0; padding: 0; list-style: none; }
     .contact-lines li + li { margin-top: 0.2rem; }
@@ -397,12 +408,18 @@
       border-bottom: 1px solid var(--rule);
       font-size: 0.85rem;
     }
-    .toc ol {
-      list-style: none; margin: 0 auto; padding: 0 1.5rem;
+    .toc-inner {
+      margin: 0 auto; padding: 0 1.5rem;
       max-width: 820px;
-      display: flex; gap: 1.6rem;
-      overflow-x: auto; scrollbar-width: none;
+      display: flex; align-items: center; gap: 1rem;
     }
+    .toc nav { flex: 1; min-width: 0; }
+    .toc ol {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; gap: 1.6rem;
+      overflow-x: auto; scrollbar-width: none; position: relative;
+    }
+    .toc ol::-webkit-scrollbar { display: none; }
     .toc a {
       display: block; padding: 0.95rem 0 0.85rem;
       color: var(--muted); text-decoration: none; white-space: nowrap;
@@ -410,7 +427,11 @@
     }
     .toc a:hover { color: var(--text); }
     .toc a.active { color: var(--text); border-bottom-color: var(--accent); }
-    @media (max-width: 640px) { .toc ol { gap: 1.1rem; } }
+    @media (max-width: 640px) {
+      .toc-inner { padding: 0 1rem; gap: 0.6rem; }
+      .toc { font-size: 0.8rem; }
+      .toc ol { gap: 0.8rem; }
+    }
     @media print { .toc { display: none; } body { padding-top: 0; } }
 
     /* Transition clair / sombre */
@@ -424,14 +445,21 @@
   </style>
 </head>
 <body>
-  <nav class="toc" aria-label="Sommaire">
-    <ol>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#projets">Projet</a></li>
-      <li><a href="#formations">Formation</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ol>
-  </nav>
+  <div class="toc">
+    <div class="toc-inner">
+      <nav aria-label="Sommaire">
+        <ol>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#projets">Projet</a></li>
+          <li><a href="#formations">Formation</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#langues">Langues</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Changer de thème">Sombre</button>
+    </div>
+  </div>
 
   <div class="page">
 
@@ -459,7 +487,6 @@
           </a>
         </nav>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Changer de thème">Sombre</button>
     </header>
 
     <main>
@@ -548,6 +575,39 @@
             <h3>CESS – Enseignement général, option Sciences économiques</h3>
             <span class="years">2016 – 2023</span>
             <p class="school">École Secondaire Notre-Dame Namur – ESND</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="certifications">
+        <h2>Certifications</h2>
+        <div class="stack">
+          <div class="edu">
+            <h3>Red Hat OpenShift Development I : Introduction to Containers with Podman (DO188)</h3>
+            <span class="years">Juin 2026</span>
+            <p class="school">Red Hat · <a href="https://www.credly.com/badges/3c791486-48c0-40bb-a700-51e4edd18b54" target="_blank" rel="noopener">Voir le badge</a></p>
+          </div>
+          <div class="edu">
+            <h3>SecNumacadémie — MOOC</h3>
+            <span class="years">Déc. 2024</span>
+            <p class="school">ANSSI · 4 modules validés à 100 % (panorama de la SSI, authentification, sécurité sur Internet, poste de travail et nomadisme)</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="langues">
+        <h2>Langues</h2>
+        <div class="stack">
+          <div class="lang">
+            <div class="top"><h3>Français</h3><span class="lvl">Langue maternelle</span></div>
+            <div class="scale" role="img" aria-label="Niveau C2"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            <div class="ticks" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+          </div>
+          <div class="lang">
+            <div class="top"><h3>Anglais</h3><span class="lvl">B2</span></div>
+            <div class="scale" role="img" aria-label="Niveau B2"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <div class="ticks" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span class="cur">B2</span><span>C1</span><span>C2</span></div>
+            <p class="cert">Certificat <a href="https://cert.efset.org/en/15Vdn6" target="_blank" rel="noopener">EF SET — 54/100 (B2 Upper Intermediate)</a></p>
           </div>
         </div>
       </section>
@@ -662,12 +722,21 @@
     (function () {
       const links = [...document.querySelectorAll('.toc a')];
       const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+      const bar = document.querySelector('.toc ol');
+      let cur = null;
       function update() {
         const y = window.scrollY + window.innerHeight * 0.35;
         let i = -1;
         secs.forEach((s, j) => { if (s.offsetTop <= y) i = j; });
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1;
+        if (i === cur) return;
+        cur = i;
         links.forEach((a, j) => a.classList.toggle('active', j === i));
+        // Sur mobile la barre défile : garde le lien actif visible
+        const a = links[i];
+        if (a && bar.scrollWidth > bar.clientWidth) {
+          bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+        }
       }
       addEventListener('scroll', update, { passive: true });
       addEventListener('resize', update);
