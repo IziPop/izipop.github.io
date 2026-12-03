@@ -554,7 +554,7 @@
           </ul>
 
           <form id="contactForm">
-            <p class="intro">Vous pouvez aussi m'écrire directement ici.</p>
+            <p class="intro">Vous pouvez aussi me laisser un message ici.</p>
             <label class="field"><span>Nom <span class="opt">(facultatif)</span></span>
               <input type="text" name="name" maxlength="32" autocomplete="name" />
             </label>
@@ -703,7 +703,7 @@
           const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', body: data });
           const json = await res.json().catch(() => ({}));
           if (res.ok) {
-            status.textContent = 'Message envoyé. Merci, je vous réponds rapidement.';
+            status.textContent = 'Message envoyé, merci !';
             form.reset();
             preview.style.display = 'none';
           } else {
