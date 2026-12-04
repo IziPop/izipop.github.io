@@ -79,16 +79,18 @@
       line-height: 1.2;
     }
 
-    .role {
-      margin: 0.35rem 0 0;
-      font-size: 1.05rem;
-      color: var(--muted);
-    }
-
     .availability {
-      margin: 1.1rem 0 0;
+      margin: 0.5rem 0 0;
       font-size: 0.95rem;
     }
+
+    .intro { margin-top: 1.1rem; max-width: 62ch; color: var(--muted); }
+    .intro p + p { margin-top: 0.6rem; }
+    .intro a.soft {
+      color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+      text-underline-offset: 3px; text-decoration-thickness: 1px;
+    }
+    .intro a.soft:hover { color: var(--text); text-decoration-color: currentColor; }
 
     .availability strong { font-weight: 600; }
     .live {
@@ -254,11 +256,19 @@
       color: var(--faint);
     }
     .demo .frame.empty { border-style: dashed; }
-    .demo .photo-slot { justify-content: center; }
+    .demo .photo-slot { justify-content: flex-start; }
+    .demo .photo-slot .frame.photo { margin-top: 1.2rem; }
+    .demo .slot-desc { margin-top: 1.1rem; font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
+    .demo .slot-desc kbd, .demo .slot-desc code {
+      font: 0.78rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      padding: 0 0.3rem; border: 1px solid var(--rule); border-radius: 4px;
+      background: var(--chip); color: var(--text); white-space: nowrap;
+    }
     .demo .frame.photo { aspect-ratio: 388 / 149; flex: none; border: 0; background: none; overflow: visible; }
     .demo .frame.photo img { object-fit: contain; filter: drop-shadow(0 3px 6px rgba(0,0,0,.18)); }
-    /* Le câble s'aligne sur le connecteur USB du Pico (milieu du cadre photo) */
+    /* Le câble s'aligne sur le connecteur USB du Pico (calé en JS sur le milieu de la photo) */
     .demo .cable { align-self: stretch; justify-content: center; padding-top: calc(0.8rem * 1.65 + 0.4rem); }
+    .demo .cable.aligned { justify-content: flex-start; padding-top: 0; }
     .cable-top { position: absolute; bottom: 100%; left: 0; right: 0; text-align: center; margin-bottom: 0.15rem; }
     .cable-bottom { position: absolute; top: 100%; left: 0; right: 0; text-align: center; margin-top: 0.15rem; }
     .demo .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
@@ -484,8 +494,11 @@
     <header>
       <div>
         <h1>Martin Lacroix</h1>
-        <p class="role">Étudiant en 3<sup>e</sup> année — Bachelier en Sécurité des Systèmes, Henallux (Namur)</p>
-        <p class="availability"><span class="live" aria-hidden="true"></span><strong>Recherche un stage en cybersécurité</strong> du 1<sup>er</sup> février au 7 mai 2027.</p>
+        <p class="availability"><span class="live" aria-hidden="true"></span><strong>Disponible pour un stage</strong> · février – mai 2027</p>
+        <div class="intro">
+          <p>Étudiant en 3<sup>e</sup> année de Bachelier en Sécurité des Systèmes à l'Henallux (Namur), je recherche un stage en cybersécurité du 1<sup>er</sup> février au 7 mai 2027.</p>
+          <p>Je suis surtout attiré par le côté technique et défensif : sécurité des infrastructures, analyse de vulnérabilités, détection d'incidents et forensique. Le côté offensif m'intéresse aussi : je l'aborde à travers des CTF et des <a class="soft" href="#projets">projets</a>, ce qui m'aide à mieux comprendre ce qu'il faut protéger.</p>
+        </div>
         <nav class="links">
           <a class="btn main" href="#contact">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -555,6 +568,7 @@
             <div class="frame photo">
               <img src="/assets/pico-w.png" width="388" height="149" alt="Raspberry Pi Pico W branché en micro-USB" />
             </div>
+            <p class="slot-desc">Ici, le Pico envoie les touches <kbd>Win</kbd>+<kbd>R</kbd>, <code>cmd</code>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Entrée</kbd> puis <kbd>Alt</kbd>+<kbd>Y</kbd> pour ouvrir une invite de commandes en administrateur.</p>
           </div>
 
           <div class="cable" aria-hidden="true">
@@ -737,6 +751,26 @@
         setTimeout(tick, s.wait);
       }
       setTimeout(tick, 600);
+    })();
+
+    // Démo : aligne le câble sur le connecteur USB du Pico
+    (function () {
+      const demo = document.querySelector('.demo');
+      const cable = demo && demo.querySelector('.cable');
+      const wrap = cable && cable.querySelector('.cable-wrap');
+      const img = demo && demo.querySelector('.photo-slot img');
+      if (!wrap || !img) return;
+      function align() {
+        const cols = getComputedStyle(demo).gridTemplateColumns.split(' ').length;
+        if (cols < 3) { cable.classList.remove('aligned'); wrap.style.marginTop = ''; return; }
+        cable.classList.add('aligned');
+        wrap.style.marginTop = '0px';
+        const i = img.getBoundingClientRect(), c = cable.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+        wrap.style.marginTop = Math.max(0, i.top + i.height / 2 - c.top - w.height / 2) + 'px';
+      }
+      if (img.complete) align(); else img.addEventListener('load', align);
+      addEventListener('resize', align);
+      document.fonts && document.fonts.ready.then(align);
     })();
 
     // Sommaire : souligne la section en cours
