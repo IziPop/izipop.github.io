@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Martin Lacroix — Étudiant en sécurité des systèmes</title>
+  <title>Martin Lacroix · Étudiant en sécurité des systèmes</title>
   <meta name="description" content="Martin Lacroix, étudiant en 3e année de Bachelier en Sécurité des Systèmes à l'Henallux (Namur). Recherche de stage en cybersécurité, février – mai 2027." />
   <script>
     (function () {
@@ -21,6 +21,7 @@
       --rule: #e4e4e1;
       --accent: #1f4e79;
       --field: #ffffff;
+      --chip: #f0f1ef;
       color-scheme: light;
     }
 
@@ -32,6 +33,7 @@
       --rule: #2a2c2f;
       --accent: #8db4dc;
       --field: #1b1c1e;
+      --chip: #1f2123;
       color-scheme: dark;
     }
 
@@ -167,8 +169,13 @@
       gap: 1.1rem;
     }
 
-    .skills dt { font-weight: 600; }
-    .skills dd { margin: 0.1rem 0 0; color: var(--muted); }
+    .skills .desc { margin-top: 0.1rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.45rem 0 0; padding: 0; list-style: none; }
+    .chips li {
+      font-size: 0.8rem; padding: 0.1rem 0.55rem;
+      border: 1px solid var(--rule); border-radius: 5px;
+      background: var(--chip); color: var(--text);
+    }
 
     /* Projet */
     .meta {
@@ -493,28 +500,31 @@
 
       <section id="competences">
         <h2>Compétences</h2>
-        <dl class="skills">
+        <div class="skills">
           <div>
-            <dt>Sécurité défensive et offensive</dt>
-            <dd>Analyse de vulnérabilités, pentest, sécurité applicative, réponse aux incidents et forensique — Ghidra, GDB, Wireshark, Nmap, LinPEAS, WinPEAS, Burp Suite</dd>
+            <h3>Sécurité offensive et défensive</h3>
+            <p class="desc">Analyse de vulnérabilités, pentest, sécurité applicative, réponse aux incidents, forensique</p>
+            <ul class="chips"><li>Burp Suite</li><li>Nmap</li><li>Wireshark</li><li>Ghidra</li><li>GDB</li><li>LinPEAS</li><li>WinPEAS</li></ul>
           </div>
           <div>
-            <dt>Systèmes et réseaux</dt>
-            <dd>Linux, Windows, Active Directory, firewall, VPN, Wi-Fi — Palo Alto, Cisco, OpenVPN, NFTables, 802.1X</dd>
+            <h3>Systèmes et réseaux</h3>
+            <p class="desc">Routeurs, switchs, pare-feu, VPN, Wi-Fi, contrôle d'accès 802.1X</p>
+            <ul class="chips"><li>Linux</li><li>Windows</li><li>Active Directory</li><li>Palo Alto</li><li>Cisco</li><li>OpenVPN</li><li>nftables</li></ul>
           </div>
           <div>
-            <dt>Virtualisation et conteneurs</dt>
-            <dd>QEMU/KVM, VirtualBox, Docker, Podman</dd>
+            <h3>Virtualisation et conteneurs</h3>
+            <ul class="chips"><li>QEMU/KVM</li><li>VirtualBox</li><li>Docker</li><li>Podman</li></ul>
           </div>
           <div>
-            <dt>Développement et données</dt>
-            <dd>Python, Bash, PowerShell, C, PHP, HTML, SQL</dd>
+            <h3>Développement et données</h3>
+            <ul class="chips"><li>Python</li><li>Bash</li><li>PowerShell</li><li>C</li><li>PHP</li><li>HTML</li><li>SQL</li></ul>
           </div>
           <div>
-            <dt>Gouvernance et conformité</dt>
-            <dd>Gestion des risques, conformité réglementaire — NIS2, CyFun, EBIOS RM, ISO 27001, 27002, 27005</dd>
+            <h3>Gouvernance et conformité</h3>
+            <p class="desc">Gestion des risques, conformité réglementaire</p>
+            <ul class="chips"><li>NIS2</li><li>CyFun</li><li>EBIOS RM</li><li>ISO 27001</li><li>ISO 27002</li><li>ISO 27005</li></ul>
           </div>
-        </dl>
+        </div>
       </section>
 
       <section id="projets">
@@ -588,9 +598,9 @@
             <p class="school">Red Hat · <a href="https://www.credly.com/badges/3c791486-48c0-40bb-a700-51e4edd18b54" target="_blank" rel="noopener">Voir le badge</a></p>
           </div>
           <div class="edu">
-            <h3>SecNumacadémie — MOOC</h3>
+            <h3>SecNumacadémie</h3>
             <span class="years">Déc. 2024</span>
-            <p class="school">ANSSI · 4 modules validés à 100 % (panorama de la SSI, authentification, sécurité sur Internet, poste de travail et nomadisme)</p>
+            <p class="school">ANSSI · Panorama de la SSI, authentification, sécurité sur Internet, poste de travail et nomadisme</p>
           </div>
         </div>
       </section>
