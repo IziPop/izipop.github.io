@@ -802,9 +802,15 @@
       const startLen = history.length; // les clics sur le sommaire ajoutent des entrées ensuite
       btn.hidden = false;
       btn.addEventListener('click', function (e) {
-        // Si le CV est la page précédente (PDF ouvert dans le navigateur), on y retourne
-        // en sautant les ancres visitées ; sinon (nouvel onglet), on ouvre la page /cv du site.
-        if (startLen > 1) { e.preventDefault(); history.go(-(history.length - startLen + 1)); }
+        e.preventDefault();
+        // Onglet ouvert depuis le CV HTML (lien rel="opener") : on le ferme, l'onglet du CV réapparaît.
+        if (window.opener) { window.close(); }
+        // Même onglet que le CV (PDF ouvert dans le navigateur) : on y retourne en sautant les ancres visitées.
+        else if (startLen > 1) { history.go(-(history.length - startLen + 1)); return; }
+        // Nouvel onglet sans historique (lecteur PDF externe) : on tente de le fermer.
+        else { window.close(); }
+        // Si le navigateur refuse de fermer l'onglet, on ouvre la page /cv du site.
+        setTimeout(function () { location.href = btn.href; }, 250);
       });
     })();
 
