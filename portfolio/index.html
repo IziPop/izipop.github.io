@@ -803,14 +803,16 @@
       btn.hidden = false;
       btn.addEventListener('click', function (e) {
         e.preventDefault();
+        // Filet de sécurité : si rien ne s'est passé (fermeture refusée, retour impossible),
+        // on ouvre la page /cv du site. Annulé dès que la page est quittée.
+        const fallback = setTimeout(function () { location.href = btn.href; }, 700);
+        addEventListener('pagehide', function () { clearTimeout(fallback); }, { once: true });
         // Onglet ouvert depuis le CV HTML (lien rel="opener") : on le ferme, l'onglet du CV réapparaît.
-        if (window.opener) { window.close(); }
+        if (window.opener) window.close();
         // Même onglet que le CV (PDF ouvert dans le navigateur) : on y retourne en sautant les ancres visitées.
-        else if (startLen > 1) { history.go(-(history.length - startLen + 1)); return; }
+        else if (startLen > 1) history.go(-(history.length - startLen + 1));
         // Nouvel onglet sans historique (lecteur PDF externe) : on tente de le fermer.
-        else { window.close(); }
-        // Si le navigateur refuse de fermer l'onglet, on ouvre la page /cv du site.
-        setTimeout(function () { location.href = btn.href; }, 250);
+        else window.close();
       });
     })();
 
