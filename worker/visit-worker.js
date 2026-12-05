@@ -3,8 +3,8 @@
 // DISCORD_WEBHOOK de CE Worker (Settings -> Variables and Secrets).
 //
 // Aucune donnée personnelle n'est envoyée ni stockée : pas d'adresse IP, pas de cookie.
-// On transmet seulement la page, la provenance, le pays / la ville approximative
-// (fournis par Cloudflare) et le type d'appareil.
+// On transmet seulement la page, la provenance, le pays / la ville approximative,
+// l'opérateur réseau (fournis par Cloudflare) et le type d'appareil.
 
 const ALLOWED_ORIGINS = [
   "https://martinlacroix.be",
@@ -13,6 +13,10 @@ const ALLOWED_ORIGINS = [
 
 // Robots, aperçus de liens et outils automatiques : on les ignore
 const BOT_UA = /bot|crawl|spider|slurp|headless|preview|lighthouse|pingdom|uptime|facebookexternalhit|embedly|whatsapp|telegram|discord|skype|slack|python|curl|wget|httpclient|java\//i;
+
+// Hébergeurs / clouds : les visites qui en viennent sont presque toujours des robots.
+// (Les réseaux d'entreprise type Zscaler ne sont volontairement PAS dans la liste.)
+const DATACENTER_ORG = /amazon|aws|google|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|vultr|choopa|oracle|alibaba|tencent|huawei cloud|contabo|scaleway|online s\.a\.s|leaseweb|m247|datacamp|cdn77|ionos|hostinger|godaddy|colocrossing|hostwinds|psychz|quadranet|servers\.com|hivelocity|cogent|zenlayer|g-core|gcore|fastly|cloudflare|packethub|tzulo|censys|shodan|internet measurement|stark industries|aeza|pfcloud/i;
 
 const SOURCES = [
   [/linkedin\./i, "LinkedIn"],
@@ -58,6 +62,8 @@ export default {
       : "";
 
     const cf = request.cf || {};
+    const org = String(cf.asOrganization || "");
+    if (DATACENTER_ORG.test(org)) return new Response(null, { status: 204 });
     const cc = cf.country || "";
     const place = [countryName(cc), cf.city].filter(Boolean).join(", ") || "Lieu inconnu";
     const device = /Mobi|Android|iPhone|iPad/i.test(ua) ? "📱 Mobile" : "💻 Ordinateur";
@@ -71,7 +77,7 @@ export default {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         username: "Visites (site)",
-        content: `${title}\n${flag(cc)} ${place} · ${device}`,
+        content: `${title}\n${flag(cc)} ${place} · ${device}${org ? ` · ${clean(org, 60)}` : ""}`,
         allowed_mentions: { parse: [] },
       }),
     });
