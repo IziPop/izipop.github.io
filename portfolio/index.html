@@ -462,6 +462,21 @@
     }
     @media print { .toc { display: none; } body { padding-top: 0; } }
 
+    /* Bouton « Retour au CV » (seulement quand on arrive depuis le CV) */
+    .back-cv {
+      position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 60;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.55rem 0.95rem; border-radius: 999px;
+      background: var(--text); color: var(--bg); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      box-shadow: 0 4px 14px rgba(0,0,0,.18);
+      transition: transform .15s, opacity .15s;
+    }
+    .back-cv[hidden] { display: none; }
+    .back-cv:hover { transform: translateX(-2px); opacity: .92; text-decoration: none; }
+    .back-cv svg { width: 16px; height: 16px; }
+    @media print { .back-cv { display: none; } }
+
     /* Transition clair / sombre */
     ::view-transition-old(root), ::view-transition-new(root) {
       animation-duration: 0.45s;
@@ -488,6 +503,11 @@
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Changer de thème">Sombre</button>
     </div>
   </div>
+
+  <a class="back-cv" id="backCv" href="/cv/" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Retour au CV
+  </a>
 
   <div class="page">
 
@@ -771,6 +791,21 @@
       if (img.complete) align(); else img.addEventListener('load', align);
       addEventListener('resize', align);
       document.fonts && document.fonts.ready.then(align);
+    })();
+
+    // « Retour au CV » : visible seulement si on arrive via un lien du CV (?from=cv ou ?from=cv-en)
+    (function () {
+      const from = new URLSearchParams(location.search).get('from');
+      if (from !== 'cv' && from !== 'cv-en') return;
+      const btn = document.getElementById('backCv');
+      if (from === 'cv-en') btn.lastChild.textContent = ' Back to CV';
+      const startLen = history.length; // les clics sur le sommaire ajoutent des entrées ensuite
+      btn.hidden = false;
+      btn.addEventListener('click', function (e) {
+        // Si le CV est la page précédente (PDF ouvert dans le navigateur), on y retourne
+        // en sautant les ancres visitées ; sinon (nouvel onglet), on ouvre la page /cv du site.
+        if (startLen > 1) { e.preventDefault(); history.go(-(history.length - startLen + 1)); }
+      });
     })();
 
     // Sommaire : souligne la section en cours
