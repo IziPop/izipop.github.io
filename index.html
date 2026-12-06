@@ -1,16 +1,592 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>martinlacroix.be</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Martin Lacroix · Étudiant en sécurité des systèmes</title>
+<meta name="description" content="Martin Lacroix, étudiant en sécurité des systèmes à l'Henallux (Namur). Portfolio, CV et contact." />
+<script>
+  (function () {
+    var t = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #fbfbfa; --text: #1a1a1a; --muted: #5f6368; --faint: #8a8f96;
+    --rule: #e4e4e1; --accent: #1f4e79; --card: #ffffff; --chip: #f0f1ef;
+    --ok: #2ea043; --warn: #b4690e; --err: #c0392b;
+    --ps-user: #1a7f37; --ps-host: #8250df; --ps-path: #0550ae; --ps-dollar: #9a6700;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #141516; --text: #e8e8e6; --muted: #a3a7ad; --faint: #7c8187;
+    --rule: #2a2c2f; --accent: #8db4dc; --card: #1b1c1e; --chip: #232528;
+    --ok: #3fb950; --warn: #d29922; --err: #f47067;
+    --ps-user: #3fb950; --ps-host: #d2a8ff; --ps-path: #6ca4f8; --ps-dollar: #e3b341;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  .mono, .term, .term input, .chips button {
+    font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+
+  /* Barre du haut : liens simples à gauche, thème à droite (même niveau) */
+  .top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; align-items: center; gap: 1.4rem;
+    padding: .75rem 1rem; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .top nav { display: flex; gap: 1.3rem; margin-right: auto; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+  .top nav a:hover { color: var(--text); }
+  .theme {
+    font: inherit; font-size: .8rem; background: var(--bg);
+    border: 1px solid var(--rule); color: var(--muted);
+    border-radius: 6px; padding: .3rem .6rem; cursor: pointer;
+  }
+  .theme:hover { color: var(--text); border-color: var(--faint); }
+
+  /* Vague « hack » au changement de thème */
+  .wave { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; view-transition-name: wave; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  @property --wave-pos { syntax: '<length>'; inherits: false; initial-value: -9999px; }
+  ::view-transition-new(root) {
+    --soft: 100px;
+    -webkit-mask-image: linear-gradient(135deg, #000 calc(var(--wave-pos) - var(--soft)), transparent var(--wave-pos));
+            mask-image: linear-gradient(135deg, #000 calc(var(--wave-pos) - var(--soft)), transparent var(--wave-pos));
+  }
+  :root.wave-se::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(315deg, #000 calc(var(--wave-pos) - var(--soft)), transparent var(--wave-pos));
+            mask-image: linear-gradient(315deg, #000 calc(var(--wave-pos) - var(--soft)), transparent var(--wave-pos));
+  }
+  ::view-transition-group(wave), ::view-transition-new(wave) { animation: none; }
+  ::view-transition-old(wave) { display: none; }
+
+  main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 9vh 1.25rem 2rem; }
+
+  .term {
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--card);
+    overflow: clip; font-size: .9rem; line-height: 1.55;
+    box-shadow: 0 10px 30px -18px rgba(0,0,0,.35);
+  }
+  .bar { display: flex; align-items: center; gap: 6px; padding: .55rem .8rem; border-bottom: 1px solid var(--rule); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--rule); }
+  .bar i:nth-child(1) { background: #ff5f57; }
+  .bar i:nth-child(2) { background: #febc2e; }
+  .bar i:nth-child(3) { background: #28c840; }
+  .bar span { flex: 1; text-align: center; font-size: .78rem; color: var(--faint); margin-right: 39px; }
+
+  .screen { padding: 1.1rem 1.3rem 1.2rem; min-height: 420px; max-height: 72vh; overflow-y: auto; cursor: text; }
+  .line { white-space: pre-wrap; word-break: break-word; }
+  /* Invite façon Arch / Zsh : une couleur par partie */
+  .ps1 { color: var(--muted); }
+  .ps1 b { font-weight: 700; }
+  .ps1 .u { color: var(--ps-user); }
+  .ps1 .h { color: var(--ps-host); }
+  .ps1 .w { color: var(--ps-path); }
+  .ps1 .d { color: var(--ps-dollar); }
+  .cmd { color: var(--text); }
+  .out { color: var(--muted); margin: .1rem 0 .9rem; }
+  .out b, .out strong { color: var(--text); font-weight: 600; }
+  .err { color: var(--err); }
+  .hint { color: var(--faint); }
+
+  /* fastfetch */
+  .ff { display: flex; gap: 2rem; align-items: flex-start; margin: .3rem 0 1rem; }
+  .ff pre { margin: 0; color: var(--accent); line-height: 1.2; font-size: .9rem; font-weight: 700; }
+  .ff pre .t { color: var(--text); }
+  .ff pre .e { color: var(--muted); }
+  .ff pre .y { color: #e5a50a; }
+  .ff .logo { width: 190px; height: 190px; flex-shrink: 0; align-self: center; margin-left: -.6rem; }
+  :root[data-theme="dark"] .ff .logo { filter: drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(141,180,220,.18)); }
+  .ff dl { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; }
+  .ff dt { color: var(--accent); font-weight: 600; }
+  .ff dd { margin: 0; color: var(--text); }
+  .ff .title { grid-column: 1 / -1; font-weight: 600; }
+  .ff .title span { color: var(--accent); }
+  .ff .sep { grid-column: 1 / -1; color: var(--faint); }
+  .ff .note { grid-column: 1 / -1; color: var(--faint); font-size: .8rem; margin-top: .4rem; }
+  .palette { grid-column: 1 / -1; display: flex; gap: 3px; margin-top: .6rem; }
+  .palette i { width: 22px; height: 12px; border-radius: 2px; }
+
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok);
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); margin-right: .45rem; vertical-align: 1px; }
+
+  /* ls */
+  .ls { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin: .1rem 0 .9rem; }
+  .ls a { text-decoration: none; font-weight: 600; }
+  .ls a.dir { color: var(--accent); }
+  .ls a.file { color: var(--text); }
+  .ls a.ext { color: var(--warn); }
+  .ls a:hover { text-decoration: underline; }
+  table.help { border-collapse: collapse; margin: .1rem 0 .9rem; }
+  table.help td { padding: 0 1.4rem 0 0; vertical-align: top; }
+  table.help td:first-child { color: var(--accent); white-space: nowrap; }
+  table.help td:last-child { color: var(--muted); }
+
+  /* prompt */
+  .prompt { display: flex; align-items: baseline; gap: .55ch; }
+  .prompt input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text);
+    font-size: inherit; padding: 0; caret-color: var(--accent);
+  }
+
+  /* suggestions */
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: .8rem 1.3rem 1rem; border-top: 1px solid var(--rule); align-items: center; }
+  .chips .label { font-size: .78rem; color: var(--faint); margin-right: .2rem; }
+  .chips button {
+    font-size: .8rem; border: 1px solid var(--rule); background: var(--chip); color: var(--text);
+    border-radius: 6px; padding: .3rem .6rem; cursor: pointer; transition: border-color .15s, color .15s;
+  }
+  .chips button:hover { border-color: var(--accent); color: var(--accent); }
+  .chips button:disabled { opacity: .5; cursor: default; }
+
+  footer { text-align: center; color: var(--faint); font-size: .8rem; padding: 0 1rem 1.5rem; }
+  footer a { color: inherit; }
+
+  @media (max-width: 640px) {
+    main { padding-top: 3.8rem; }
+    .top { gap: .8rem; padding: .7rem .9rem; }
+    .top nav { gap: 1rem; }
+    .top nav a { font-size: .85rem; }
+    .term { font-size: .8rem; }
+    .screen { padding: .9rem .9rem 1rem; min-height: 60vh; max-height: none; }
+    .ff { gap: .7rem; }
+    .ff .opt { display: none; }
+    .ff dl { column-gap: .6rem; }
+    .ff .sep { overflow: hidden; white-space: nowrap; }
+    .ff pre { font-size: .75rem; }
+    .ff .logo { width: 92px; height: 92px; margin: .2rem 0 0 -.3rem; align-self: flex-start; }
+    .chips { position: sticky; bottom: 0; z-index: 1; background: var(--card);
+             flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: .7rem .9rem; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips button { flex-shrink: 0; }
+    .chips .label { display: none; }
+  }
+</style>
 </head>
 <body>
-  <h1>martinlacroix.be</h1>
-  <ul>
-    <li><a href="/portfolio/">portfolio/</a></li>
-    <li><a href="/fun/">fun/</a></li>
-  </ul>
-  <script src="/assets/visit.js" defer></script>
+<header class="top">
+  <nav aria-label="Pages">
+    <a href="/portfolio/">Portfolio</a>
+    <a href="/portfolio/#projets">Projets</a>
+    <a href="/cv/">CV</a>
+    <a href="/portfolio/#contact">Contact</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Changer de thème"></button>
+</header>
+
+<main>
+  <div class="term" role="application" aria-label="Terminal de navigation">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>visiteur@martinlacroix.be: ~</span></div>
+    <div class="screen" id="screen">
+      <div id="log" aria-live="polite"></div>
+      <form class="prompt" id="form" autocomplete="off">
+        <label class="ps1" for="input"><b class="u">visiteur</b>@<b class="h">martinlacroix</b>:<b class="w">~</b><b class="d">$</b></label>
+        <input id="input" type="text" spellcheck="false" autocapitalize="off" aria-label="Commande" enterkeyhint="go" />
+      </form>
+    </div>
+    <div class="chips" id="chips">
+      <span class="label">Essaie :</span>
+      <button type="button" data-cmd="cd portfolio">cd portfolio</button>
+      <button type="button" data-cmd="cd projets">cd projets</button>
+      <button type="button" data-cmd="open cv.pdf">open cv.pdf</button>
+      <button type="button" data-cmd="cat contact.txt">cat contact.txt</button>
+      <button type="button" data-cmd="ls">ls</button>
+      <button type="button" data-cmd="help">help</button>
+    </div>
+  </div>
+
+  <!-- Sans JavaScript : liens simples -->
+  <noscript>
+    <p class="mono" style="margin-top:1rem">
+      <a href="/portfolio/">portfolio/</a> · <a href="/cv/">cv.pdf</a> · <a href="mailto:contact@martinlacroix.be">contact@martinlacroix.be</a>
+    </p>
+  </noscript>
+</main>
+
+<footer>
+  <a href="mailto:contact@martinlacroix.be">contact@martinlacroix.be</a> · <a href="https://github.com/IziPop" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/martin-lcrxx" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var log = document.getElementById('log');
+  var screen = document.getElementById('screen');
+  var form = document.getElementById('form');
+  var input = document.getElementById('input');
+  var chips = document.getElementById('chips');
+  var themeBtn = document.querySelector('.theme');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = matchMedia('(pointer: coarse)').matches;
+  var busy = false, history = [], hIndex = 0;
+
+  /* ---------- thème ---------- */
+  function themeLabel() { themeBtn.textContent = root.dataset.theme === 'dark' ? 'Clair' : 'Sombre'; }
+  function setTheme(t) {
+    root.dataset.theme = t;
+    localStorage.setItem('theme', t);
+    themeLabel();
+  }
+
+  /* Changement de thème : vague de caractères verts en diagonale.
+     Vers le sombre elle part du nord-ouest, vers le clair du sud-est ;
+     la nouvelle couleur est révélée juste derrière le front de la vague. */
+  var waving = false;
+  function toggleTheme() {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (reduce || waving) { if (!waving) setTheme(next); return next; }
+    waving = true;
+
+    var fromNW = next === 'dark';
+    var oldDark = root.dataset.theme === 'dark';
+    var W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var CELL = W < 640 ? 14 : 16;
+    var BAND = Math.max(160, (W + H) * 0.16);   // épaisseur de la traînée
+    var LEAD = BAND * 0.3;                      // la couleur suit, un peu derrière la tête
+    var SOFT = 140;                             // fondu entre les deux thèmes (bord doux)
+    var TOTAL = W + H + Math.max(BAND, LEAD + SOFT) + 10, DUR = 2100;
+    var GLYPHS = '0101010123456789ABCDEFabcdef$#%&*+=<>/\|{}[]();:!?@~^';
+    function glyph() { return GLYPHS[(Math.random() * GLYPHS.length) | 0]; }
+    function ease(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }   // départ et arrivée tout en douceur
+    var EASE_CSS = 'cubic-bezier(0.37, 0, 0.63, 1)';                 // la même courbe, côté CSS
+
+    var cv = document.createElement('canvas');
+    cv.className = 'wave';
+    cv.width = W * dpr; cv.height = H * dpr;
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.font = (CELL - 2) + 'px ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+    var cols = Math.ceil(W / CELL), rows = Math.ceil(H / CELL), cells = [];
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var x = c * CELL + CELL / 2, y = r * CELL + CELL / 2;
+      cells.push({ x: x, y: y, s: (fromNW ? x + y : (W - x) + (H - y)) + Math.random() * CELL * 2.5, g: glyph() });
+    }
+    var HEAD = oldDark ? '#d7ffd9' : '#0b5d1e';   // la tête passe sur l'ancien fond
+    var TRAIL = oldDark ? '63,185,80' : '26,127,55';
+
+    var start = null;
+    function frame(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / DUR), d = ease(t) * TOTAL;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < cells.length; i++) {
+        var k = d - cells[i].s;               // distance derrière le front
+        if (k < 0 || k > BAND) continue;
+        if (Math.random() < .12) cells[i].g = glyph();
+        if (k < CELL * 1.3) ctx.fillStyle = HEAD;
+        else ctx.fillStyle = 'rgba(' + TRAIL + ',' + (1 - k / BAND).toFixed(3) + ')';
+        ctx.fillText(cells[i].g, cells[i].x, cells[i].y);
+      }
+      if (t < 1) requestAnimationFrame(frame);
+      else { cv.remove(); waving = false; }
+    }
+
+    var useVT = !!document.startViewTransition;
+    if (!useVT) {
+      // Navigateur sans View Transitions : la vague passe, le thème bascule à mi-parcours
+      requestAnimationFrame(frame);
+      setTimeout(function () { setTheme(next); }, DUR * 0.5);
+      return next;
+    }
+    root.classList.toggle('wave-se', !fromNW);
+    var vt = document.startViewTransition(function () { setTheme(next); });
+    vt.ready.then(function () {
+      // Position du bord de couleur le long de la diagonale (x + y), ramenée à l'axe du dégradé (÷ √2)
+      var r2 = Math.SQRT2;
+      root.animate({ '--wave-pos': [(-LEAD / r2) + 'px', ((TOTAL - LEAD) / r2) + 'px'] },
+        { duration: DUR, easing: EASE_CSS, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+      requestAnimationFrame(frame);
+    }).catch(function () { setTheme(next); cv.remove(); waving = false; });
+    vt.finished.finally(function () { root.classList.remove('wave-se'); });
+    return next;
+  }
+  themeLabel();
+  themeBtn.addEventListener('click', toggleTheme);
+
+  /* ---------- outils ---------- */
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function scroll() { screen.scrollTop = screen.scrollHeight; }
+  function print(node) { log.appendChild(node); scroll(); }
+  function out(html, cls) { print(el('div', 'line out' + (cls ? ' ' + cls : ''), html)); }
+  function echo(cmd) {
+    print(el('div', 'line', '<span class="ps1"><b class="u">visiteur</b>@<b class="h">martinlacroix</b>:<b class="w">~</b><b class="d">$</b></span> <span class="cmd">' + esc(cmd) + '</span>'));
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+
+  /* ---------- infos de l'appareil (restent dans le navigateur) ---------- */
+  function detect() {
+    var ua = navigator.userAgent, os = 'Inconnu', br = 'Inconnu', m;
+    if (/Android ([\d.]+)/.test(ua)) os = 'Android ' + RegExp.$1;
+    else if (/iPhone|iPad|iPod/.test(ua)) { m = ua.match(/OS (\d+)[_.](\d+)/); os = (/iPad/.test(ua) ? 'iPadOS ' : 'iOS ') + (m ? m[1] + '.' + m[2] : ''); }
+    else if (/Windows NT 10/.test(ua)) os = 'Windows 10/11';
+    else if (/Windows/.test(ua)) os = 'Windows';
+    else if (/Mac OS X/.test(ua)) os = 'macOS';
+    else if (/CrOS/.test(ua)) os = 'ChromeOS';
+    else if (/Linux/.test(ua)) os = 'Linux';
+
+    if ((m = ua.match(/Firefox\/(\d+)/))) br = 'Firefox ' + m[1];
+    else if ((m = ua.match(/Edg\/(\d+)/))) br = 'Edge ' + m[1];
+    else if ((m = ua.match(/OPR\/(\d+)/))) br = 'Opera ' + m[1];
+    else if ((m = ua.match(/SamsungBrowser\/(\d+)/))) br = 'Samsung Internet ' + m[1];
+    else if ((m = ua.match(/Chrome\/(\d+)/))) br = (navigator.brave ? 'Brave ' : 'Chrome ') + m[1];
+    else if ((m = ua.match(/Version\/(\d+).*Safari/))) br = 'Safari ' + m[1];
+
+    var type = /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua)) ? 'Tablette'
+             : /Mobi|iPhone|Android/.test(ua) ? 'Téléphone' : 'Ordinateur';
+    var dpr = window.devicePixelRatio || 1;
+    var info = [
+      ['OS', os],
+      ['Appareil', type + (touch ? ' (tactile)' : '')],
+      ['Navigateur', br],
+      ['Écran', window.screen.width + '×' + window.screen.height + (dpr !== 1 ? ' @' + (+dpr.toFixed(2)) + 'x' : '')],
+      ['Fenêtre', innerWidth + '×' + innerHeight]
+    ];
+    if (navigator.hardwareConcurrency) info.push(['CPU', navigator.hardwareConcurrency + ' cœurs']);
+    if (navigator.deviceMemory) info.push(['Mémoire', '≈ ' + navigator.deviceMemory + ' Go']);
+    info.push(['Langue', navigator.language || '?']);
+    try { info.push(['Fuseau', Intl.DateTimeFormat().resolvedOptions().timeZone]); } catch (e) {}
+    info.push(['Thème', root.dataset.theme === 'dark' ? 'sombre' : 'clair']);
+    info.push(['Heure', new Date().toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' })]);
+    return info;
+  }
+  // Tux, façon neofetch / fastfetch : # = corps, O = yeux, V = bec, Q = pattes
+  var LOGO = [
+    '        #####',
+    '       #######',
+    '       ##O#O##',
+    '       #VVVVV#',
+    '     ##  VVV  ##',
+    '    #          ##',
+    '   #            ##',
+    '   #            ###',
+    '  QQ#           ##Q',
+    'QQQQQQ#       #QQQQQQ',
+    'QQQQQQQ#     #QQQQQQQ',
+    '  QQQQQ#######QQQQQ'
+  ].join('\n').replace(/#+|O+|[VQ]+/g, function (m) {
+    return '<span class="' + ({ '#': 't', 'O': 'e', 'V': 'y', 'Q': 'y' })[m[0]] + '">' + m + '</span>';
+  });
+
+  function fastfetch() {
+    var info = detect();
+    var box = el('div', 'ff');
+    var img = el('img', 'logo');
+    img.src = reduce ? '/assets/tux-fixe.webp' : '/assets/tux.webp';
+    img.alt = ''; img.width = 190; img.height = 190; img.decoding = 'async';
+    img.onerror = function () { var pre = el('pre', null, LOGO); pre.setAttribute('aria-hidden', 'true'); img.replaceWith(pre); };
+    box.appendChild(img);
+    var dl = el('dl');
+    dl.appendChild(el('div', 'title', '<span>visiteur</span>@<span>martinlacroix.be</span>'));
+    dl.appendChild(el('div', 'sep', '─'.repeat(24)));
+    var OPT = { 'Fenêtre': 1, 'CPU': 1, 'Mémoire': 1, 'Fuseau': 1, 'Thème': 1 }; // masqués sur téléphone
+    info.forEach(function (r) {
+      var c = OPT[r[0]] ? 'opt' : null;
+      dl.appendChild(el('dt', c, esc(r[0]))); dl.appendChild(el('dd', c, esc(r[1])));
+    });
+    var pal = el('div', 'palette');
+    ['var(--text)', 'var(--err)', 'var(--ok)', 'var(--warn)', 'var(--accent)', 'var(--muted)', 'var(--faint)', 'var(--rule)']
+      .forEach(function (c) { var i = el('i'); i.style.background = c; pal.appendChild(i); });
+    dl.appendChild(pal);
+    dl.appendChild(el('div', 'note', 'Ces infos sont lues par ton navigateur et ne quittent pas ton appareil.'));
+    box.appendChild(dl);
+    print(box);
+  }
+
+  /* ---------- système de fichiers ---------- */
+  var FILES = [
+    { name: 'portfolio/', cls: 'dir', href: '/portfolio/' },
+    { name: 'projets/', cls: 'dir', href: '/portfolio/#projets' },
+    { name: 'cv.pdf', cls: 'file', href: '/cv/' },
+    { name: 'contact.txt', cls: 'file', cmd: 'cat contact.txt' },
+    { name: 'github', cls: 'ext', href: 'https://github.com/IziPop', ext: true },
+    { name: 'linkedin', cls: 'ext', href: 'https://www.linkedin.com/in/martin-lcrxx', ext: true }
+  ];
+  var ROUTES = {
+    'portfolio': '/portfolio/', 'projets': '/portfolio/#projets', 'projet': '/portfolio/#projets',
+    'competences': '/portfolio/#competences', 'compétences': '/portfolio/#competences',
+    'formation': '/portfolio/#formations', 'certifications': '/portfolio/#certifications',
+    'langues': '/portfolio/#langues', 'contact': '/portfolio/#contact', 'cv': '/cv/'
+  };
+
+  function ls() {
+    var box = el('div', 'ls');
+    FILES.forEach(function (f) {
+      var a = el('a', f.cls, esc(f.name));
+      a.href = f.href || '#';
+      if (f.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        run(f.cmd || (f.ext ? 'open ' + f.name : f.cls === 'dir' ? 'cd ' + f.name.replace('/', '') : 'open ' + f.name));
+      });
+      box.appendChild(a);
+    });
+    print(box);
+  }
+
+  function go(url, ext) {
+    out('<span class="hint">→ ouverture de ' + esc(url) + '…</span>');
+    setTimeout(function () {
+      if (ext) window.open(url, '_blank', 'noopener');
+      else location.href = url;
+    }, reduce ? 0 : 450);
+  }
+
+  /* ---------- commandes ---------- */
+  var COMMANDS = {
+    help: function () {
+      var rows = [
+        ['ls', 'lister les pages'],
+        ['cd &lt;page&gt;', 'aller sur une page (portfolio, projets, contact…)'],
+        ['open cv.pdf', 'ouvrir le CV'],
+        ['cat contact.txt', 'afficher mes coordonnées'],
+        ['whoami', 'qui je suis'],
+        ['fastfetch', 'infos sur ton appareil'],
+        ['open github | linkedin', 'mes profils'],
+        ['theme', 'basculer clair / sombre'],
+        ['clear', 'vider le terminal']
+      ];
+      print(el('table', 'help', rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('')));
+    },
+    whoami: function () {
+      out('<strong>Martin Lacroix</strong>\n' +
+          'Étudiant en 3e année · Bachelier en Sécurité des Systèmes · Henallux, Namur\n' +
+          'Réseaux, Linux, sécurité offensive · CTF et projets perso\n' +
+          '<span class="live"></span>Disponible pour un stage · février – mai 2027');
+    },
+    ls: ls,
+    fastfetch: fastfetch, neofetch: fastfetch,
+    clear: function () { log.innerHTML = ''; },
+    theme: function () { out('Thème : ' + (toggleTheme() === 'dark' ? 'sombre' : 'clair')); },
+    pwd: function () { out('/home/visiteur'); },
+    date: function () { out(new Date().toLocaleString('fr-BE')); },
+    echo: function (a) { out(esc(a.join(' '))); },
+    sudo: function () { out('visiteur n\'est pas dans le fichier sudoers. Cet incident sera signalé.', 'err'); },
+    cd: function (a) {
+      var t = (a[0] || '').replace(/^\.?\/?/, '').replace(/\/$/, '').toLowerCase();
+      if (!t || t === '~' || t === '.' || t === '..') return;
+      if (ROUTES[t]) return go(ROUTES[t]);
+      out('cd: ' + esc(a[0]) + ' : aucun dossier de ce nom. Essaie <b>ls</b>.', 'err');
+    },
+    open: function (a) {
+      var t = (a[0] || '').toLowerCase();
+      if (/^cv(\.pdf)?$/.test(t)) return go('/cv/');
+      if (t === 'github') return go('https://github.com/IziPop', true);
+      if (t === 'linkedin') return go('https://www.linkedin.com/in/martin-lcrxx', true);
+      if (t === 'contact.txt') return COMMANDS.cat(['contact.txt']);
+      if (ROUTES[t.replace(/\/$/, '')]) return go(ROUTES[t.replace(/\/$/, '')]);
+      out('open: ' + esc(a[0] || '') + ' : introuvable.', 'err');
+    },
+    cat: function (a) {
+      var t = (a[0] || '').toLowerCase();
+      if (t === 'contact.txt') {
+        return out('E-mail    <a href="mailto:contact@martinlacroix.be">contact@martinlacroix.be</a>\n' +
+                   'LinkedIn  <a href="https://www.linkedin.com/in/martin-lcrxx" target="_blank" rel="noopener">linkedin.com/in/martin-lcrxx</a>\n' +
+                   'GitHub    <a href="https://github.com/IziPop" target="_blank" rel="noopener">github.com/IziPop</a>\n' +
+                   '<span class="hint">ou laisse-moi un message : </span><a href="/portfolio/#contact" data-cmd="cd contact">cd contact</a>');
+      }
+      if (/^cv(\.pdf)?$/.test(t)) return out('cat: cv.pdf : fichier binaire. Essaie <b>open cv.pdf</b>.', 'err');
+      out('cat: ' + esc(a[0] || '') + ' : aucun fichier de ce nom.', 'err');
+    }
+  };
+  COMMANDS.cv = function () { go('/cv/'); };
+  COMMANDS.github = function () { COMMANDS.open(['github']); };
+  COMMANDS.linkedin = function () { COMMANDS.open(['linkedin']); };
+  COMMANDS.contact = function () { COMMANDS.cat(['contact.txt']); };
+  COMMANDS.portfolio = function () { go('/portfolio/'); };
+  COMMANDS.exit = function () { out('Il n\'y a nulle part où aller, tu es déjà à l\'accueil.'); };
+
+  function exec(line) {
+    var parts = line.trim().split(/\s+/), name = (parts.shift() || '').toLowerCase();
+    if (!name) return;
+    if (COMMANDS[name]) COMMANDS[name](parts);
+    else out(esc(name) + ' : commande introuvable. Tape <b>help</b> pour la liste.', 'err');
+  }
+
+  /* Tape la commande lettre par lettre dans l'invite, puis l'exécute */
+  async function run(cmd, speed) {
+    if (busy) return;
+    busy = true; chips.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    input.value = '';
+    if (!reduce) {
+      for (var i = 0; i < cmd.length; i++) { input.value += cmd[i]; await wait(speed || 45); }
+      await wait(160);
+    }
+    submit(cmd);
+    busy = false; chips.querySelectorAll('button').forEach(function (b) { b.disabled = false; });
+  }
+
+  function submit(cmd) {
+    input.value = '';
+    echo(cmd);
+    if (cmd.trim()) { history.push(cmd); hIndex = history.length; }
+    exec(cmd);
+    scroll();
+  }
+
+  /* ---------- interactions ---------- */
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (!busy) submit(input.value); });
+
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp' && history.length) { e.preventDefault(); hIndex = Math.max(0, hIndex - 1); input.value = history[hIndex]; }
+    else if (e.key === 'ArrowDown' && history.length) { e.preventDefault(); hIndex = Math.min(history.length, hIndex + 1); input.value = history[hIndex] || ''; }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      var v = input.value, words = v.split(' '), last = words.pop().toLowerCase();
+      var pool = words.length ? Object.keys(ROUTES).concat(['cv.pdf', 'contact.txt', 'github', 'linkedin']) : Object.keys(COMMANDS);
+      var hit = pool.filter(function (p) { return p.indexOf(last) === 0; });
+      if (hit.length === 1) input.value = words.concat(hit[0]).join(' ') + (words.length ? '' : ' ');
+      else if (hit.length > 1) { echo(v); out(hit.join('  ')); }
+    } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); log.innerHTML = ''; }
+  });
+
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cmd]');
+    if (b) run(b.dataset.cmd);
+  });
+  log.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-cmd]');
+    if (a) { e.preventDefault(); run(a.dataset.cmd); }
+  });
+  screen.addEventListener('click', function () {
+    if (!touch && !getSelection().toString()) input.focus({ preventScroll: true });
+  });
+
+  /* ---------- démarrage : fastfetch, whoami, ls ---------- */
+  (async function boot() {
+    busy = true;
+    for (var c of ['fastfetch', 'whoami', 'ls']) {
+      if (!reduce) { for (var i = 0; i < c.length; i++) { input.value += c[i]; await wait(28); } await wait(120); }
+      submit(c);
+      await wait(220);
+    }
+    busy = false;
+    out('<span class="hint">Clique sur une suggestion ci-dessous, ou tape une commande (<b>help</b>).</span>');
+    screen.scrollTop = 0;
+    if (!touch) input.focus({ preventScroll: true });
+  })();
+})();
+</script>
+<script src="/assets/visit.js" defer></script>
 </body>
 </html>
