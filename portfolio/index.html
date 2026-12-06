@@ -198,7 +198,11 @@
     }
 
     .project p.desc { margin-top: 0.6rem; }
-    .project .repo { margin-top: 0.9rem; font-size: 0.85rem; padding: 0.35rem 0.75rem; }
+    .project h3 .repo { display: inline-flex; align-items: center; justify-content: center; vertical-align: -0.1em;
+      margin-left: 0.45rem; width: 1.8em; height: 1.8em; border: 1px solid var(--rule); border-radius: 6px;
+      color: var(--text); transition: color .15s, border-color .15s, background .15s; }
+    .project h3 .repo:hover { color: var(--accent); border-color: var(--accent); }
+    .project h3 .repo svg { width: 1.15em; height: 1.15em; }
 
     figure {
       margin: 1.4rem 0 0;
@@ -575,17 +579,17 @@
       <section id="projets">
         <h2>Projet</h2>
         <article class="project">
-          <h3>BadUSB Wi-Fi sur Raspberry Pi Pico W</h3>
+          <h3>BadUSB Wi-Fi sur Raspberry Pi Pico W
+            <a class="repo" href="https://github.com/IziPop/Pico-BadUsb" target="_blank" rel="noopener" aria-label="Code source sur GitHub" title="Code source sur GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            </a>
+          </h3>
           <p class="meta">Projet personnel · CircuitPython · USB HID · Wi-Fi</p>
           <p class="desc">
             Développement en CircuitPython d'un dispositif BadUSB qui émule un clavier USB (HID).
             Le Pico W crée son propre point d'accès Wi-Fi, avec une interface web qui permet
             d'injecter du texte et des scripts à distance.
           </p>
-          <a class="btn repo" href="https://github.com/IziPop/Pico-BadUsb" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-            Code source sur GitHub
-          </a>
         </article>
         <div class="demo">
           <div class="slot photo-slot">
