@@ -99,6 +99,7 @@
   .out { color: var(--muted); margin: .1rem 0 .9rem; }
   .out b, .out strong { color: var(--text); font-weight: 600; }
   .err { color: var(--err); }
+  .out.prose { color: var(--text); max-width: 72ch; }
   .hint { color: var(--faint); }
 
   /* fastfetch */
@@ -201,6 +202,7 @@
       <button type="button" data-cmd="cd portfolio">cd portfolio</button>
       <button type="button" data-cmd="cd projets">cd projets</button>
       <button type="button" data-cmd="open cv.pdf">open cv.pdf</button>
+      <button type="button" data-cmd="cat moi.txt">cat moi.txt</button>
       <button type="button" data-cmd="cat contact.txt">cat contact.txt</button>
       <button type="button" data-cmd="ls">ls</button>
       <button type="button" data-cmd="help">help</button>
@@ -418,6 +420,7 @@
     { name: 'portfolio/', cls: 'dir', href: '/portfolio/' },
     { name: 'projets/', cls: 'dir', href: '/portfolio/#projets' },
     { name: 'cv.pdf', cls: 'file', href: '/cv/' },
+    { name: 'moi.txt', cls: 'file', cmd: 'cat moi.txt' },
     { name: 'contact.txt', cls: 'file', cmd: 'cat contact.txt' },
     { name: 'github', cls: 'ext', href: 'https://github.com/IziPop', ext: true },
     { name: 'linkedin', cls: 'ext', href: 'https://www.linkedin.com/in/martin-lcrxx', ext: true }
@@ -459,6 +462,7 @@
         ['ls', 'lister les pages'],
         ['cd &lt;page&gt;', 'aller sur une page (portfolio, projets, contact…)'],
         ['open cv.pdf', 'ouvrir le CV'],
+        ['cat moi.txt', 'en savoir plus sur moi'],
         ['cat contact.txt', 'afficher mes coordonnées'],
         ['whoami', 'qui je suis'],
         ['fastfetch', 'infos sur ton appareil'],
@@ -471,7 +475,6 @@
     whoami: function () {
       out('<strong>Martin Lacroix</strong>\n' +
           'Étudiant en 3e année · Bachelier en Sécurité des Systèmes · Henallux, Namur\n' +
-          'Réseaux, Linux, sécurité offensive · CTF et projets perso\n' +
           '<span class="live"></span>Disponible pour un stage · février – mai 2027');
     },
     ls: ls,
@@ -493,12 +496,20 @@
       if (/^cv(\.pdf)?$/.test(t)) return go('/cv/');
       if (t === 'github') return go('https://github.com/IziPop', true);
       if (t === 'linkedin') return go('https://www.linkedin.com/in/martin-lcrxx', true);
-      if (t === 'contact.txt') return COMMANDS.cat(['contact.txt']);
+      if (t === 'contact.txt' || t === 'moi.txt') return COMMANDS.cat([t]);
       if (ROUTES[t.replace(/\/$/, '')]) return go(ROUTES[t.replace(/\/$/, '')]);
       out('open: ' + esc(a[0] || '') + ' : introuvable.', 'err');
     },
     cat: function (a) {
       var t = (a[0] || '').toLowerCase();
+      if (t === 'moi.txt') {
+        return out('Étudiant en 3e année de Bachelier en Sécurité des Systèmes à l\'Henallux (Namur), ' +
+                   'je recherche un stage en cybersécurité du 1er février au 7 mai 2027.\n\n' +
+                   'Je suis surtout attiré par le côté technique et défensif : sécurité des infrastructures, ' +
+                   'analyse de vulnérabilités, détection d\'incidents et forensique. Le côté offensif m\'intéresse aussi : ' +
+                   'je l\'aborde à travers des CTF et des <a href="/portfolio/#projets" data-cmd="cd projets">projets</a>, ' +
+                   'ce qui m\'aide à mieux comprendre ce qu\'il faut protéger.', 'prose');
+      }
       if (t === 'contact.txt') {
         return out('E-mail    <a href="mailto:contact@martinlacroix.be">contact@martinlacroix.be</a>\n' +
                    'LinkedIn  <a href="https://www.linkedin.com/in/martin-lcrxx" target="_blank" rel="noopener">linkedin.com/in/martin-lcrxx</a>\n' +
@@ -553,7 +564,7 @@
     else if (e.key === 'Tab') {
       e.preventDefault();
       var v = input.value, words = v.split(' '), last = words.pop().toLowerCase();
-      var pool = words.length ? Object.keys(ROUTES).concat(['cv.pdf', 'contact.txt', 'github', 'linkedin']) : Object.keys(COMMANDS);
+      var pool = words.length ? Object.keys(ROUTES).concat(['cv.pdf', 'moi.txt', 'contact.txt', 'github', 'linkedin']) : Object.keys(COMMANDS);
       var hit = pool.filter(function (p) { return p.indexOf(last) === 0; });
       if (hit.length === 1) input.value = words.concat(hit[0]).join(' ') + (words.length ? '' : ' ');
       else if (hit.length > 1) { echo(v); out(hit.join('  ')); }
