@@ -484,11 +484,11 @@
 
     /* Transition clair / sombre */
     ::view-transition-old(root), ::view-transition-new(root) {
-      animation-duration: 0.45s;
+      animation-duration: 0.75s;
       animation-timing-function: ease;
     }
     .theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
-      transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease !important;
+      transition: background-color .75s ease, color .75s ease, border-color .75s ease, fill .75s ease, stroke .75s ease !important;
     }
   </style>
 </head>
@@ -728,7 +728,7 @@
         // Sinon : transition des couleurs, retirée une fois finie
         root.classList.add('theme-anim');
         apply();
-        setTimeout(() => root.classList.remove('theme-anim'), 500);
+        setTimeout(() => root.classList.remove('theme-anim'), 800);
       });
       label();
     })();

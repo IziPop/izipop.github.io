@@ -571,10 +571,12 @@
     if (!touch && !getSelection().toString()) input.focus({ preventScroll: true });
   });
 
-  /* ---------- démarrage : fastfetch, whoami, ls ---------- */
+  /* ---------- démarrage : fastfetch lancé d'office (comme depuis .bashrc), puis whoami et ls ---------- */
   (async function boot() {
     busy = true;
-    for (var c of ['fastfetch', 'whoami', 'ls']) {
+    exec('fastfetch');
+    await wait(400);
+    for (var c of ['whoami', 'ls']) {
       if (!reduce) { for (var i = 0; i < c.length; i++) { input.value += c[i]; await wait(28); } await wait(120); }
       submit(c);
       await wait(220);
