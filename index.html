@@ -120,6 +120,8 @@
   :root[data-theme="dark"] .ff pre .ap { color: #b55bb6; }
   .ff pre .an { color: #24b065; }
   :root[data-theme="dark"] .ff pre .an { color: #3ddc84; }
+  .ff .logo.mlcat { height: auto; color: var(--text); margin-left: 0; filter: none; }
+  .ff .mlcat .face { fill: var(--accent); }
   .ff pre.ascii { align-self: center; }
   .ff .logo { width: 190px; height: 190px; flex-shrink: 0; align-self: center; margin-left: -.6rem; }
   :root[data-theme="dark"] .ff .logo { filter: drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(141,180,220,.18)); }
@@ -180,6 +182,7 @@
     .ff dl { column-gap: .6rem; }
     .ff .sep { overflow: hidden; white-space: nowrap; }
     .ff pre { font-size: .75rem; }
+    .ff pre.ascii { font-size: 7.5px; align-self: flex-start; margin-top: .3rem; }
     .ff .logo { width: 92px; height: 92px; margin: .2rem 0 0 -.3rem; align-self: flex-start; }
     .chips { position: sticky; bottom: 0; z-index: 1; background: var(--card);
              flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: .7rem .9rem; }
@@ -451,14 +454,25 @@
     '     ####    ####'
   ].join('\n') + '</span>';
 
-  // Quel logo pour quel système : Windows, Apple, Android, sinon Tux ASCII (Linux, ChromeOS…).
+  // Mon logo : le chat ML en vectoriel (pour les systèmes inconnus, ou fastfetch --logo ml)
+  var ML = '<svg class="logo mlcat" viewBox="105 160 455 380" aria-hidden="true">' +
+    '<path d="M132 342 C124 392 122 456 142 470 C164 484 184 452 190 400 C196 340 200 262 201 202 C206 238 224 270 248 284 ' +
+    'C270 296 294 292 306 280 C320 266 334 232 334 206 C334 186 320 178 310 194 C300 212 302 250 303 290 C304 340 306 400 303 440 ' +
+    'C298 468 270 494 254 492 C238 490 238 456 246 438 C252 420 262 404 274 406 C290 410 300 436 314 458 C330 486 352 506 390 514 ' +
+    'C440 522 494 506 522 482 C542 464 546 440 532 432 C522 427 514 436 520 446" fill="none" stroke="currentColor" ' +
+    'stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<g class="face"><ellipse cx="232" cy="338" rx="7.5" ry="13"/><ellipse cx="274" cy="338" rx="7.5" ry="13"/>' +
+    '<path d="M245 362 h16 l-8 9 z"/></g></svg>';
+
+  // Quel logo pour quel système : Windows, Apple, Android, Tux ASCII (Linux, ChromeOS), sinon mon chat ML.
   // Le Tux animé reste disponible avec « fastfetch --logo gif ».
   function osLogo() {
     var ua = navigator.userAgent;
     if (/Android/.test(ua)) return 'android';
     if (/Windows/.test(ua)) return 'windows';
     if (/iPhone|iPad|iPod|Mac OS X/.test(ua) && !/Android/.test(ua)) return 'macos';
-    return 'tux';
+    if (/Linux|CrOS|X11/.test(ua)) return 'tux';
+    return 'ml';
   }
 
   function asciiLogo(html) { var pre = el('pre', 'ascii', html); pre.setAttribute('aria-hidden', 'true'); return pre; }
@@ -467,12 +481,12 @@
     args = args || [];
     var info = detect();
     var box = el('div', 'ff');
-    // fastfetch --logo windows|macos|android|linux|gif pour voir les autres logos
+    // fastfetch --logo windows|macos|android|linux|gif|ml pour voir les autres logos
     var i = args.indexOf('--logo'), want = i >= 0 ? (args[i + 1] || '').toLowerCase() : '';
     var ALIAS = { windows: 'windows', win: 'windows', macos: 'macos', mac: 'macos', apple: 'macos', ios: 'macos',
-                  linux: 'tux', tux: 'tux', ascii: 'tux', android: 'android', robot: 'android', gif: 'gif', anime: 'gif' };
+                  linux: 'tux', tux: 'tux', ascii: 'tux', android: 'android', robot: 'android', gif: 'gif', anime: 'gif', ml: 'ml', chat: 'ml', martin: 'ml' };
     if (i >= 0 && !ALIAS[want]) {
-      out('fastfetch : logo inconnu « ' + esc(want) + ' ». Choix : linux, windows, macos, android, gif.', 'err');
+      out('fastfetch : logo inconnu « ' + esc(want) + ' ». Choix : linux, windows, macos, android, gif, ml.', 'err');
       return;
     }
     var logo = ALIAS[want] || osLogo();
@@ -480,6 +494,7 @@
     else if (logo === 'macos') box.appendChild(asciiLogo(APPLE));
     else if (logo === 'android') box.appendChild(asciiLogo(ANDROID));
     else if (logo === 'tux') box.appendChild(asciiLogo(LOGO));
+    else if (logo === 'ml') box.insertAdjacentHTML('beforeend', ML);
     else {
       var img = el('img', 'logo');
       img.src = reduce ? '/assets/tux-fixe.webp' : '/assets/tux.webp';
@@ -500,7 +515,7 @@
       .forEach(function (c) { var i = el('i'); i.style.background = c; pal.appendChild(i); });
     dl.appendChild(pal);
     dl.appendChild(el('div', 'note', 'Ces infos sont lues par ton navigateur et ne quittent pas ton appareil.'));
-    var others = ['linux', 'windows', 'macos', 'android', 'gif'].filter(function (n) { return (ALIAS[n]) !== logo; });
+    var others = ['linux', 'windows', 'macos', 'android', 'gif', 'ml'].filter(function (n) { return (ALIAS[n]) !== logo; });
     dl.appendChild(el('div', 'note', 'Autres logos : ' + others.map(function (n) {
       return '<a href="#" data-cmd="fastfetch --logo ' + n + '">' + n + '</a>';
     }).join(' · ')));
@@ -557,7 +572,7 @@
         ['cat contact.txt', 'afficher mes coordonnées'],
         ['whoami', 'qui je suis'],
         ['fastfetch', 'infos sur ton appareil'],
-        ['fastfetch --logo &lt;os&gt;', 'autre logo : linux, windows, macos, android, gif'],
+        ['fastfetch --logo &lt;os&gt;', 'autre logo : linux, windows, macos, android, gif, ml'],
         ['open github | linkedin', 'mes profils'],
         ['theme', 'basculer clair / sombre'],
         ['clear', 'vider le terminal']
@@ -648,7 +663,7 @@
     else if (e.key === 'Tab') {
       e.preventDefault();
       var v = input.value, words = v.split(' '), last = words.pop().toLowerCase();
-      var LOGOS = ['linux', 'windows', 'macos', 'android', 'gif'];
+      var LOGOS = ['linux', 'windows', 'macos', 'android', 'gif', 'ml'];
       var pool = words[0] === 'fastfetch' && words[words.length - 1] === '--logo' ? LOGOS
                : words[0] === 'fastfetch' ? ['--logo']
                : words.length ? Object.keys(ROUTES).concat(['cv.pdf', 'contact.txt', 'github', 'linkedin']) : Object.keys(COMMANDS);
