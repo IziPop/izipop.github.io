@@ -107,9 +107,20 @@
   /* fastfetch */
   .ff { display: flex; gap: 2rem; align-items: flex-start; margin: .3rem 0 1rem; }
   .ff pre { margin: 0; color: var(--accent); line-height: 1.2; font-size: .9rem; font-weight: 700; }
-  .ff pre .t { color: var(--text); }
-  .ff pre .e { color: var(--muted); }
+  .ff pre .t { color: #6b7076; }
+  .ff pre .w { color: #c9ccd1; }
+  .ff pre .e { color: #1a1a1a; }
+  :root[data-theme="dark"] .ff pre .t { color: #a3a7ad; }
+  :root[data-theme="dark"] .ff pre .w, :root[data-theme="dark"] .ff pre .e { color: #ffffff; }
   .ff pre .y { color: #e5a50a; }
+  .ff pre .wb { color: #0078d4; }
+  :root[data-theme="dark"] .ff pre .wb { color: #3a96dd; }
+  .ff pre .ag { color: #61bb46; } .ff pre .ay { color: #fdb827; } .ff pre .ao { color: #f5821f; }
+  .ff pre .ar { color: #e03a3e; } .ff pre .ap { color: #963d97; } .ff pre .ab { color: #009ddc; }
+  :root[data-theme="dark"] .ff pre .ap { color: #b55bb6; }
+  .ff pre .an { color: #24b065; }
+  :root[data-theme="dark"] .ff pre .an { color: #3ddc84; }
+  .ff pre.ascii { align-self: center; }
   .ff .logo { width: 190px; height: 190px; flex-shrink: 0; align-self: center; margin-left: -.6rem; }
   :root[data-theme="dark"] .ff .logo { filter: drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(141,180,220,.18)); }
   .ff dl { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; }
@@ -373,32 +384,109 @@
     info.push(['Heure', new Date().toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' })]);
     return info;
   }
-  // Tux, façon neofetch / fastfetch : # = corps, O = yeux, V = bec, Q = pattes
+  // Tux, façon fastfetch : # = flancs (gris), W = ventre (blanc), O = yeux, V = bec, Q = pattes
   var LOGO = [
     '        #####',
     '       #######',
     '       ##O#O##',
     '       #VVVVV#',
-    '     ##  VVV  ##',
-    '    #          ##',
-    '   #            ##',
-    '   #            ###',
-    '  QQ#           ##Q',
-    'QQQQQQ#       #QQQQQQ',
-    'QQQQQQQ#     #QQQQQQQ',
+    '     ##WWVVVWW##',
+    '    #WWWWWWWWWW##',
+    '   #WWWWWWWWWWWW##',
+    '   #WWWWWWWWWWWW###',
+    '  QQ#WWWWWWWWWWW##Q',
+    'QQQQQQ#WWWWWWW#QQQQQQ',
+    'QQQQQQQ#WWWWW#QQQQQQQ',
     '  QQQQQ#######QQQQQ'
-  ].join('\n').replace(/#+|O+|[VQ]+/g, function (m) {
-    return '<span class="' + ({ '#': 't', 'O': 'e', 'V': 'y', 'Q': 'y' })[m[0]] + '">' + m + '</span>';
+  ].join('\n').replace(/#+|O+|W+|[VQ]+/g, function (m) {
+    var c = m[0], txt = c === 'O' ? m : '#'.repeat(m.length);
+    return '<span class="' + ({ '#': 't', 'W': 'w', 'O': 'e', 'V': 'y', 'Q': 'y' })[c] + '">' + txt + '</span>';
   });
 
-  function fastfetch() {
+  // Windows : quatre carreaux bleus (Windows 10/11)
+  var WIN = [
+    '##########  ##########',
+    '##########  ##########',
+    '##########  ##########',
+    '##########  ##########',
+    '##########  ##########',
+    '',
+    '##########  ##########',
+    '##########  ##########',
+    '##########  ##########',
+    '##########  ##########',
+    '##########  ##########'
+  ].join('\n');
+  WIN = '<span class="wb">' + WIN + '</span>';
+
+  // Pomme (macOS, iOS) : bandes arc-en-ciel comme le logo d'origine
+  var APPLE = [
+    ['             ##', 'ag'],
+    ['           ####', 'ag'],
+    ['          ###', 'ag'],
+    ['    ######   ######', 'ag'],
+    ['  ##################', 'ag'],
+    [' #################', 'ay'],
+    ['#################', 'ay'],
+    ['#################', 'ao'],
+    [' #################', 'ar'],
+    ['  ##################', 'ap'],
+    ['   ################', 'ab'],
+    ['    #####    #####', 'ab']
+  ].map(function (l) { return '<span class="' + l[1] + '">' + l[0] + '</span>'; }).join('\n');
+
+  // Android : le robot vert (les yeux sont des trous)
+  var ANDROID = '<span class="an">' + [
+    '     #          #',
+    '      #        #',
+    '      ##########',
+    '    ##############',
+    '   ###  ######  ###',
+    '   ################',
+    '',
+    '## ################ ##',
+    '## ################ ##',
+    '## ################ ##',
+    '   ################',
+    '     ####    ####'
+  ].join('\n') + '</span>';
+
+  // Quel logo pour quel système : Windows, Apple, Android, sinon Tux ASCII (Linux, ChromeOS…).
+  // Le Tux animé reste disponible avec « fastfetch --logo gif ».
+  function osLogo() {
+    var ua = navigator.userAgent;
+    if (/Android/.test(ua)) return 'android';
+    if (/Windows/.test(ua)) return 'windows';
+    if (/iPhone|iPad|iPod|Mac OS X/.test(ua) && !/Android/.test(ua)) return 'macos';
+    return 'tux';
+  }
+
+  function asciiLogo(html) { var pre = el('pre', 'ascii', html); pre.setAttribute('aria-hidden', 'true'); return pre; }
+
+  function fastfetch(args) {
+    args = args || [];
     var info = detect();
     var box = el('div', 'ff');
-    var img = el('img', 'logo');
-    img.src = reduce ? '/assets/tux-fixe.webp' : '/assets/tux.webp';
-    img.alt = ''; img.width = 190; img.height = 190; img.decoding = 'async';
-    img.onerror = function () { var pre = el('pre', null, LOGO); pre.setAttribute('aria-hidden', 'true'); img.replaceWith(pre); };
-    box.appendChild(img);
+    // fastfetch --logo windows|macos|android|linux|gif pour voir les autres logos
+    var i = args.indexOf('--logo'), want = i >= 0 ? (args[i + 1] || '').toLowerCase() : '';
+    var ALIAS = { windows: 'windows', win: 'windows', macos: 'macos', mac: 'macos', apple: 'macos', ios: 'macos',
+                  linux: 'tux', tux: 'tux', ascii: 'tux', android: 'android', robot: 'android', gif: 'gif', anime: 'gif' };
+    if (i >= 0 && !ALIAS[want]) {
+      out('fastfetch : logo inconnu « ' + esc(want) + ' ». Choix : linux, windows, macos, android, gif.', 'err');
+      return;
+    }
+    var logo = ALIAS[want] || osLogo();
+    if (logo === 'windows') box.appendChild(asciiLogo(WIN));
+    else if (logo === 'macos') box.appendChild(asciiLogo(APPLE));
+    else if (logo === 'android') box.appendChild(asciiLogo(ANDROID));
+    else if (logo === 'tux') box.appendChild(asciiLogo(LOGO));
+    else {
+      var img = el('img', 'logo');
+      img.src = reduce ? '/assets/tux-fixe.webp' : '/assets/tux.webp';
+      img.alt = ''; img.width = 190; img.height = 190; img.decoding = 'async';
+      img.onerror = function () { img.replaceWith(asciiLogo(LOGO)); };
+      box.appendChild(img);
+    }
     var dl = el('dl');
     dl.appendChild(el('div', 'title', '<span>visiteur</span>@<span>martinlacroix.be</span>'));
     dl.appendChild(el('div', 'sep', '─'.repeat(24)));
@@ -412,6 +500,10 @@
       .forEach(function (c) { var i = el('i'); i.style.background = c; pal.appendChild(i); });
     dl.appendChild(pal);
     dl.appendChild(el('div', 'note', 'Ces infos sont lues par ton navigateur et ne quittent pas ton appareil.'));
+    var others = ['linux', 'windows', 'macos', 'android', 'gif'].filter(function (n) { return (ALIAS[n]) !== logo; });
+    dl.appendChild(el('div', 'note', 'Autres logos : ' + others.map(function (n) {
+      return '<a href="#" data-cmd="fastfetch --logo ' + n + '">' + n + '</a>';
+    }).join(' · ')));
     box.appendChild(dl);
     print(box);
   }
@@ -465,6 +557,7 @@
         ['cat contact.txt', 'afficher mes coordonnées'],
         ['whoami', 'qui je suis'],
         ['fastfetch', 'infos sur ton appareil'],
+        ['fastfetch --logo &lt;os&gt;', 'autre logo : linux, windows, macos, android, gif'],
         ['open github | linkedin', 'mes profils'],
         ['theme', 'basculer clair / sombre'],
         ['clear', 'vider le terminal']
@@ -555,9 +648,12 @@
     else if (e.key === 'Tab') {
       e.preventDefault();
       var v = input.value, words = v.split(' '), last = words.pop().toLowerCase();
-      var pool = words.length ? Object.keys(ROUTES).concat(['cv.pdf', 'contact.txt', 'github', 'linkedin']) : Object.keys(COMMANDS);
+      var LOGOS = ['linux', 'windows', 'macos', 'android', 'gif'];
+      var pool = words[0] === 'fastfetch' && words[words.length - 1] === '--logo' ? LOGOS
+               : words[0] === 'fastfetch' ? ['--logo']
+               : words.length ? Object.keys(ROUTES).concat(['cv.pdf', 'contact.txt', 'github', 'linkedin']) : Object.keys(COMMANDS);
       var hit = pool.filter(function (p) { return p.indexOf(last) === 0; });
-      if (hit.length === 1) input.value = words.concat(hit[0]).join(' ') + (words.length ? '' : ' ');
+      if (hit.length === 1) input.value = words.concat(hit[0]).join(' ') + (words.length && hit[0] !== '--logo' ? '' : ' ');
       else if (hit.length > 1) { echo(v); out(hit.join('  ')); }
     } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); log.innerHTML = ''; }
   });
