@@ -131,7 +131,6 @@
   .ff .title { grid-column: 1 / -1; font-weight: 600; }
   .ff .title span { color: var(--accent); }
   .ff .sep { grid-column: 1 / -1; color: var(--faint); }
-  .ff .note { grid-column: 1 / -1; color: var(--faint); font-size: .8rem; margin-top: .4rem; }
   .palette { grid-column: 1 / -1; display: flex; gap: 3px; margin-top: .6rem; }
   .palette i { width: 22px; height: 12px; border-radius: 2px; }
 
@@ -514,11 +513,6 @@
     ['var(--text)', 'var(--err)', 'var(--ok)', 'var(--warn)', 'var(--accent)', 'var(--muted)', 'var(--faint)', 'var(--rule)']
       .forEach(function (c) { var i = el('i'); i.style.background = c; pal.appendChild(i); });
     dl.appendChild(pal);
-    dl.appendChild(el('div', 'note', 'Ces infos sont lues par ton navigateur et ne quittent pas ton appareil.'));
-    var others = ['linux', 'windows', 'macos', 'android', 'gif', 'ml'].filter(function (n) { return (ALIAS[n]) !== logo; });
-    dl.appendChild(el('div', 'note', 'Autres logos : ' + others.map(function (n) {
-      return '<a href="#" data-cmd="fastfetch --logo ' + n + '">' + n + '</a>';
-    }).join(' · ')));
     box.appendChild(dl);
     print(box);
   }
