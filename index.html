@@ -32,6 +32,8 @@
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
+  /* Même place réservée à la barre de défilement que sur /portfolio : la barre du haut tombe au même endroit */
+  html { scrollbar-gutter: stable; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -42,13 +44,15 @@
   }
   a { color: var(--accent); text-underline-offset: 3px; }
 
-  /* Barre du haut : liens simples à gauche, thème à droite (même niveau) */
+  /* Barre du haut : la même que sur /portfolio (logo, liens, thème) */
   .top {
     position: fixed; top: 0; left: 0; right: 0; z-index: 2;
-    display: flex; align-items: center; gap: 1.4rem;
-    padding: .75rem 1rem; background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+    font-size: .85rem; line-height: 1.65;
   }
+  .top-inner { margin: 0 auto; padding: 0 1.5rem; max-width: 820px; display: flex; align-items: center; gap: 1rem; }
   /* Logo ML : retour à l'accueil (rond sombre et trait blanc, inversé en thème sombre) */
   .home { display: inline-flex; flex: none; width: 28px; height: 28px; border-radius: 50%; padding: 0 !important; border: 0 !important; transition: transform .2s; }
   .home:hover { transform: rotate(-8deg) scale(1.06); }
@@ -56,13 +60,17 @@
   .home .c { fill: var(--text); }
   .home .s { fill: none; stroke: var(--bg); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
   .home .f { fill: var(--bg); }
-  .top nav { display: flex; gap: 1.3rem; margin-right: auto; }
-  .top nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+  .top nav { flex: 1; min-width: 0; display: flex; gap: 1.6rem; overflow-x: auto; scrollbar-width: none; }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a {
+    display: block; padding: .95rem 0 .85rem; white-space: nowrap;
+    color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent;
+  }
   .top nav a:hover { color: var(--text); }
   .theme {
-    font: inherit; font-size: .8rem; background: var(--bg);
+    flex-shrink: 0; font: inherit; font-size: .8rem; background: none;
     border: 1px solid var(--rule); color: var(--muted);
-    border-radius: 6px; padding: .3rem .6rem; cursor: pointer;
+    border-radius: 6px; padding: .25rem .6rem; cursor: pointer;
   }
   .theme:hover { color: var(--text); border-color: var(--faint); }
 
@@ -176,10 +184,10 @@
   footer a { color: inherit; }
 
   @media (max-width: 640px) {
-    main { padding-top: 3.8rem; }
-    .top { gap: .8rem; padding: .7rem .9rem; }
-    .top nav { gap: 1rem; }
-    .top nav a { font-size: .85rem; }
+    main { padding-top: 4.6rem; }
+    .top { font-size: .8rem; }
+    .top-inner { padding: 0 1rem; gap: .6rem; }
+    .top nav { gap: .8rem; }
     .term { font-size: .8rem; }
     .screen { padding: .9rem .9rem 1rem; min-height: 60vh; max-height: none; }
     .ff { gap: .7rem; }
@@ -198,7 +206,7 @@
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top"><div class="top-inner">
   <a class="home" href="/" aria-label="Accueil · martinlacroix.be"><svg viewBox="31 42 620 620" aria-hidden="true"><circle cx="341" cy="352" r="310" class="c"/><path d="M132 342 C124 392 122 456 142 470 C164 484 184 452 190 400 C196 340 200 262 201 202 C206 238 224 270 248 284 C270 296 294 292 306 280 C320 266 334 232 334 206 C334 186 320 178 310 194 C300 212 302 250 303 290 C304 340 306 400 303 440 C298 468 270 494 254 492 C238 490 238 456 246 438 C252 420 262 404 274 406 C290 410 300 436 314 458 C330 486 352 506 390 514 C440 522 494 506 522 482 C548 462 560 430 546 410 C536 396 518 398 514 412" class="s"/><g class="f"><ellipse cx="231" cy="340" rx="10" ry="15"/><ellipse cx="275" cy="340" rx="10" ry="15"/><path d="M242 366 h22 l-11 12 z"/></g></svg></a>
   <nav aria-label="Pages">
     <a href="/portfolio/">Portfolio</a>
@@ -207,7 +215,7 @@
     <a href="/portfolio/#contact">Contact</a>
   </nav>
   <button class="theme" type="button" aria-label="Changer de thème"></button>
-</header>
+</div></header>
 
 <main>
   <div class="term" role="application" aria-label="Terminal de navigation">
