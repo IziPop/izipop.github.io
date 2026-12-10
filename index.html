@@ -49,6 +49,13 @@
     padding: .75rem 1rem; background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(8px);
   }
+  /* Logo ML : retour à l'accueil (rond sombre et trait blanc, inversé en thème sombre) */
+  .home { display: inline-flex; flex: none; width: 28px; height: 28px; border-radius: 50%; padding: 0 !important; border: 0 !important; transition: transform .2s; }
+  .home:hover { transform: rotate(-8deg) scale(1.06); }
+  .home svg { width: 100%; height: 100%; display: block; }
+  .home .c { fill: var(--text); }
+  .home .s { fill: none; stroke: var(--bg); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+  .home .f { fill: var(--bg); }
   .top nav { display: flex; gap: 1.3rem; margin-right: auto; }
   .top nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
   .top nav a:hover { color: var(--text); }
@@ -121,7 +128,6 @@
   .ff pre .an { color: #24b065; }
   :root[data-theme="dark"] .ff pre .an { color: #3ddc84; }
   .ff .logo.mlcat { height: auto; color: var(--text); margin-left: 0; filter: none; }
-  .ff .mlcat .face { fill: var(--accent); }
   .ff pre.ascii { align-self: center; }
   .ff .logo { width: 190px; height: 190px; flex-shrink: 0; align-self: center; margin-left: -.6rem; }
   :root[data-theme="dark"] .ff .logo { filter: drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(141,180,220,.18)); }
@@ -193,6 +199,7 @@
 </head>
 <body>
 <header class="top">
+  <a class="home" href="/" aria-label="Accueil · martinlacroix.be"><svg viewBox="31 42 620 620" aria-hidden="true"><circle cx="341" cy="352" r="310" class="c"/><path d="M132 342 C124 392 122 456 142 470 C164 484 184 452 190 400 C196 340 200 262 201 202 C206 238 224 270 248 284 C270 296 294 292 306 280 C320 266 334 232 334 206 C334 186 320 178 310 194 C300 212 302 250 303 290 C304 340 306 400 303 440 C298 468 270 494 254 492 C238 490 238 456 246 438 C252 420 262 404 274 406 C290 410 300 436 314 458 C330 486 352 506 390 514 C440 522 494 506 522 482 C548 462 560 430 546 410 C536 396 518 398 514 412" class="s"/><g class="f"><ellipse cx="231" cy="340" rx="10" ry="15"/><ellipse cx="275" cy="340" rx="10" ry="15"/><path d="M242 366 h22 l-11 12 z"/></g></svg></a>
   <nav aria-label="Pages">
     <a href="/portfolio/">Portfolio</a>
     <a href="/portfolio/#projets">Projets</a>
@@ -453,17 +460,17 @@
     '     ####    ####'
   ].join('\n') + '</span>';
 
-  // Mon logo : le chat ML en vectoriel (pour les systèmes inconnus, ou fastfetch --logo ml)
-  var ML = '<svg class="logo mlcat" viewBox="105 160 455 380" aria-hidden="true">' +
+  // Mon logo : le chat ML en vectoriel, même tracé que le favicon sans le rond (systèmes inconnus, ou fastfetch --logo logo)
+  var ML = '<svg class="logo mlcat" viewBox="105 165 470 370" aria-hidden="true">' +
     '<path d="M132 342 C124 392 122 456 142 470 C164 484 184 452 190 400 C196 340 200 262 201 202 C206 238 224 270 248 284 ' +
     'C270 296 294 292 306 280 C320 266 334 232 334 206 C334 186 320 178 310 194 C300 212 302 250 303 290 C304 340 306 400 303 440 ' +
     'C298 468 270 494 254 492 C238 490 238 456 246 438 C252 420 262 404 274 406 C290 410 300 436 314 458 C330 486 352 506 390 514 ' +
-    'C440 522 494 506 522 482 C542 464 546 440 532 432 C522 427 514 436 520 446" fill="none" stroke="currentColor" ' +
-    'stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<g class="face"><ellipse cx="232" cy="338" rx="7.5" ry="13"/><ellipse cx="274" cy="338" rx="7.5" ry="13"/>' +
-    '<path d="M245 362 h16 l-8 9 z"/></g></svg>';
+    'C440 522 494 506 522 482 C548 462 560 430 546 410 C536 396 518 398 514 412" fill="none" stroke="currentColor" ' +
+    'stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<g fill="currentColor"><ellipse cx="231" cy="340" rx="10" ry="15"/><ellipse cx="275" cy="340" rx="10" ry="15"/>' +
+    '<path d="M242 366 h22 l-11 12 z"/></g></svg>';
 
-  // Quel logo pour quel système : Windows, Apple, Android, Tux ASCII (Linux, ChromeOS), sinon mon chat ML.
+  // Quel logo pour quel système : Windows, Apple, Android, Tux ASCII (Linux, ChromeOS), sinon mon logo.
   // Le Tux animé reste disponible avec « fastfetch --logo gif ».
   function osLogo() {
     var ua = navigator.userAgent;
@@ -471,7 +478,7 @@
     if (/Windows/.test(ua)) return 'windows';
     if (/iPhone|iPad|iPod|Mac OS X/.test(ua) && !/Android/.test(ua)) return 'macos';
     if (/Linux|CrOS|X11/.test(ua)) return 'tux';
-    return 'ml';
+    return 'logo';
   }
 
   function asciiLogo(html) { var pre = el('pre', 'ascii', html); pre.setAttribute('aria-hidden', 'true'); return pre; }
@@ -480,12 +487,12 @@
     args = args || [];
     var info = detect();
     var box = el('div', 'ff');
-    // fastfetch --logo windows|macos|android|linux|gif|ml pour voir les autres logos
+    // fastfetch --logo windows|macos|android|linux|gif|logo pour voir les autres logos
     var i = args.indexOf('--logo'), want = i >= 0 ? (args[i + 1] || '').toLowerCase() : '';
     var ALIAS = { windows: 'windows', win: 'windows', macos: 'macos', mac: 'macos', apple: 'macos', ios: 'macos',
-                  linux: 'tux', tux: 'tux', ascii: 'tux', android: 'android', robot: 'android', gif: 'gif', anime: 'gif', ml: 'ml', chat: 'ml', martin: 'ml' };
+                  linux: 'tux', tux: 'tux', ascii: 'tux', android: 'android', robot: 'android', gif: 'gif', anime: 'gif', logo: 'logo', ml: 'logo', chat: 'logo', martin: 'logo' };
     if (i >= 0 && !ALIAS[want]) {
-      out('fastfetch : logo inconnu « ' + esc(want) + ' ». Choix : linux, windows, macos, android, gif, ml.', 'err');
+      out('fastfetch : logo inconnu « ' + esc(want) + ' ». Choix : linux, windows, macos, android, gif, logo.', 'err');
       return;
     }
     var logo = ALIAS[want] || osLogo();
@@ -493,7 +500,7 @@
     else if (logo === 'macos') box.appendChild(asciiLogo(APPLE));
     else if (logo === 'android') box.appendChild(asciiLogo(ANDROID));
     else if (logo === 'tux') box.appendChild(asciiLogo(LOGO));
-    else if (logo === 'ml') box.insertAdjacentHTML('beforeend', ML);
+    else if (logo === 'logo') box.insertAdjacentHTML('beforeend', ML);
     else {
       var img = el('img', 'logo');
       img.src = reduce ? '/assets/tux-fixe.webp' : '/assets/tux.webp';
@@ -566,7 +573,7 @@
         ['cat contact.txt', 'afficher mes coordonnées'],
         ['whoami', 'qui je suis'],
         ['fastfetch', 'infos sur ton appareil'],
-        ['fastfetch --logo &lt;os&gt;', 'autre logo : linux, windows, macos, android, gif, ml'],
+        ['fastfetch --logo &lt;os&gt;', 'autre logo : linux, windows, macos, android, gif, logo'],
         ['open github | linkedin', 'mes profils'],
         ['theme', 'basculer clair / sombre'],
         ['clear', 'vider le terminal']
@@ -657,7 +664,7 @@
     else if (e.key === 'Tab') {
       e.preventDefault();
       var v = input.value, words = v.split(' '), last = words.pop().toLowerCase();
-      var LOGOS = ['linux', 'windows', 'macos', 'android', 'gif', 'ml'];
+      var LOGOS = ['linux', 'windows', 'macos', 'android', 'gif', 'logo'];
       var pool = words[0] === 'fastfetch' && words[words.length - 1] === '--logo' ? LOGOS
                : words[0] === 'fastfetch' ? ['--logo']
                : words.length ? Object.keys(ROUTES).concat(['cv.pdf', 'contact.txt', 'github', 'linkedin']) : Object.keys(COMMANDS);
